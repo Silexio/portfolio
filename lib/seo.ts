@@ -47,8 +47,14 @@ const TOOLS = [
   "Django",
   "FastAPI",
   "PostgreSQL",
+  "Supabase",
   "Docker",
   "Linux",
+  "Cloudflare",
+  "n8n",
+  "Ollama",
+  "pgvector",
+  "Model Context Protocol",
 ];
 
 const KNOWS_ABOUT: Record<Locale, string[]> = {
@@ -67,7 +73,14 @@ const KNOWS_ABOUT: Record<Locale, string[]> = {
     "Logiciel métier sur mesure",
     "Facturation électronique Peppol",
     "Intelligence artificielle",
+    "IA appliquée",
     "Intégration d'IA",
+    "Grands modèles de langage (LLM)",
+    "Génération augmentée par récupération (RAG)",
+    "Agents IA",
+    "Recherche documentaire",
+    "Embeddings et recherche vectorielle",
+    "Modèles open source auto-hébergés",
     "DevOps",
     "Infrastructure informatique",
     "Hébergement web",
@@ -97,7 +110,14 @@ const KNOWS_ABOUT: Record<Locale, string[]> = {
     "Custom business software",
     "Peppol e-invoicing",
     "Artificial intelligence",
+    "Applied AI",
     "AI integration",
+    "Large language models (LLM)",
+    "Retrieval-augmented generation (RAG)",
+    "AI agents",
+    "Document search",
+    "Embeddings and vector search",
+    "Self-hosted open-source models",
     "DevOps",
     "IT infrastructure",
     "Web hosting",
@@ -168,11 +188,12 @@ export function structuredData(lang: Locale) {
         email: EMAIL,
         /* Pas « indépendant » : en Belgique le mot désigne un statut social précis, et les
            prestations sont contractées par Productions Associées ASBL, dont le contrat porte la
-           fonction « consultant·e en informatique ». L'intitulé reste donc le métier, sans statut. */
+           fonction « consultant·e en informatique ». L'intitulé reste donc le métier, sans statut.
+           Pas « ingénieur » non plus : le titre est protégé en Belgique (loi du 11 septembre 1933). */
         jobTitle: t(
           {
-            fr: "Développeur full-stack, consultant en informatique",
-            en: "Full-stack developer and IT consultant",
+            fr: "Développeur full-stack et IA appliquée, consultant en informatique",
+            en: "Full-stack and applied AI developer, IT consultant",
           },
           lang,
         ),
