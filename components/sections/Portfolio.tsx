@@ -31,7 +31,9 @@ export function Portfolio({ lang }: { lang: Locale }) {
         <h1 className="display">{t(PORTFOLIO.title, lang)}</h1>
         <p className="lead portfolio__lead">{t(PORTFOLIO.lead, lang)}</p>
 
-        {GROUPS.map((kind) => (
+        {GROUPS.filter((kind) =>
+          PROJECTS.some((project) => project.kind === kind),
+        ).map((kind) => (
           <section
             key={kind}
             className="portfolio__group"

@@ -154,8 +154,8 @@ export const I18N = {
   work: {
     title: { fr: "Ce qui tourne déjà", en: "Already up and running" },
     lead: {
-      fr: "Un outil livré à un client, des produits Silexio et des projets personnels menés jusqu’au bout. Chaque statut dit où en est le projet, sans arrondir.",
-      en: "A tool delivered to a client, Silexio products and personal projects taken all the way. Each status says where the project stands, without rounding up.",
+      fr: "Des produits Silexio et des projets personnels menés jusqu’au bout. Chaque statut dit où en est le projet, sans arrondir.",
+      en: "Silexio products and personal projects taken all the way. Each status says where the project stands, without rounding up.",
     },
     all: { fr: "Toutes les réalisations en détail", en: "Every project in detail" },
     details: { fr: "Voir la fiche", en: "Read the case" },
@@ -1084,8 +1084,8 @@ const STORY: StoryStep[] = [
       icon: "spark",
       title: { fr: "Puis l’IA appliquée", en: "Then applied AI" },
       body: {
-        fr: "Aujourd’hui, j’y ajoute l’IA quand elle sert : un assistant qui répond sur vos documents en citant ses sources, un outil métier qu’un assistant IA interroge directement. La règle ne change pas : comprendre d’abord, puis livrer un outil clair que vous restez libre de faire évoluer.",
-        en: "Today I add AI where it helps: an assistant that answers from your documents and cites its sources, a business tool an AI assistant can query directly. The rule hasn’t changed: understand first, then deliver a clear tool you remain free to evolve.",
+        fr: "Aujourd’hui, j’y ajoute l’IA quand elle sert : un assistant qui répond sur vos documents en citant ses sources, une application qu’un assistant IA interroge directement. La règle ne change pas : comprendre d’abord, puis livrer un outil clair que vous restez libre de faire évoluer.",
+        en: "Today I add AI where it helps: an assistant that answers from your documents and cites its sources, an app an AI assistant can query directly. The rule hasn’t changed: understand first, then deliver a clear tool you remain free to evolve.",
       },
     },
 ];
@@ -1232,77 +1232,11 @@ type Project = {
 };
 
 /**
- * Projets, dans l’ordre du diaporama : client, produits, personnels. `site` ou `repo` vide masque
+ * Projets, dans l’ordre du diaporama : clients, produits, personnels. `site` ou `repo` vide masque
  * le lien correspondant — ne jamais publier l’URL d’un outil livré chez un client sans son accord.
  * Statuts et faits relevés dans les dépôts et en ligne le 2026-12-04.
  */
 export const PROJECTS: Project[] = [
-  {
-    id: "scaleneo",
-    name: "SCALENEO",
-    status: "production",
-    kind: "client",
-    site: "https://scaleneo.silexio.be",
-    repo: "https://github.com/Silexio/SCALENEO",
-    install: "",
-    stack: ["Next.js", "TypeScript", "Tailwind", "Recharts"],
-    summary: {
-      fr: "Un bilan de lombalgie déposé, les scores et l’hypothèse clinique en sortent calculés — la lecture et les calculs se font dans le navigateur.",
-      en: "Drop in a low-back-pain assessment, get the scores and the clinical hypothesis back — reading and computing happen in the browser.",
-    },
-    shot: {
-      src: "/work/scaleneo.webp",
-      width: 1440,
-      height: 810,
-      alt: {
-        fr: "Écran de résultats de SCALENEO : bandeau « pas de drapeau rouge », cartes de scores cliniques, puis hypothèse clinique synthétisée.",
-        en: "SCALENEO results screen: a « no red flag » banner, clinical score cards, then a synthesised clinical hypothesis.",
-      },
-    },
-    roi: { minutesBefore: null, minutesAfter: null, reportsPerWeek: null },
-    case: {
-      context: {
-        fr: "Un cabinet de kinésithérapie remplit ses bilans de lombalgie dans un logiciel qui les exporte en fichier texte.",
-        en: "A physiotherapy practice fills in its low-back-pain assessments in software that exports them as a text file.",
-      },
-      problem: {
-        fr: "Il fallait en tirer des scores, des drapeaux rouges et un suivi d’un bilan à l’autre, sans envoyer de données de patients sur un serveur pour les calculer.",
-        en: "Scores, red flags and follow-up from one assessment to the next had to come out of it, without sending patient data to a server to compute them.",
-      },
-      solution: {
-        fr: "Une application web qui lit la fiche dans le navigateur, calcule les scores et les seuils de changement cliniquement significatif, et propose une hypothèse clinique par des règles explicites et testées — pas par une IA.",
-        en: "A web application that reads the file in the browser, computes the scores and the clinically meaningful change thresholds, and suggests a clinical hypothesis through explicit, tested rules — not through AI.",
-      },
-      architecture: [
-        {
-          fr: "Next.js et TypeScript, déployé sur Cloudflare",
-          en: "Next.js and TypeScript, deployed on Cloudflare",
-        },
-        {
-          fr: "Lecture et calculs dans le navigateur, bilans gardés sur l’ordinateur du praticien",
-          en: "Reading and computing in the browser, assessments kept on the practitioner’s computer",
-        },
-        {
-          fr: "Export CSV, Excel ou JSON fabriqué par le serveur en mémoire, sans rien enregistrer",
-          en: "CSV, Excel or JSON export built by the server in memory, with nothing stored",
-        },
-        {
-          fr: "Serveur MCP en bêta : un assistant IA appelle les mêmes calculs que l’application",
-          en: "MCP server in beta: an AI assistant calls the same calculations as the app",
-        },
-      ],
-      results: [
-        {
-          fr: "En production sur scaleneo.silexio.be",
-          en: "In production at scaleneo.silexio.be",
-        },
-        {
-          fr: "Calculs et hypothèse couverts par des tests automatisés",
-          en: "Calculations and hypothesis covered by automated tests",
-        },
-      ],
-    },
-  },
   {
     id: "acquito",
     name: "Acquito",
@@ -1316,10 +1250,19 @@ export const PROJECTS: Project[] = [
       fr: "Rapprocher les prestations facturées, les virements reçus et les refus des mutualités, pour qu’un cabinet de kinés sache ce qui a vraiment été payé.",
       en: "Match billed treatments, incoming transfers and insurer rejections, so a physiotherapy practice knows what has actually been paid.",
     },
+    shot: {
+      src: "/work/acquito.webp",
+      width: 1440,
+      height: 810,
+      alt: {
+        fr: "Page d’accueil d’Acquito : « Moins d’administratif. Plus de soin. », puis l’explication du pointage manuel des paiements en tiers payant.",
+        en: "Acquito home page, in French: “Moins d’administratif. Plus de soin.”, then an explanation of manual payment matching under direct billing.",
+      },
+    },
     case: {
       context: {
-        fr: "Dans un cabinet de kinésithérapie, savoir quelles prestations les mutualités ont réellement payées oblige à croiser à la main le logiciel de facturation, les extraits bancaires et les refus.",
-        en: "In a physiotherapy practice, knowing which treatments the insurers have actually paid means cross-checking the billing software, bank statements and rejections by hand.",
+        fr: "Un cabinet de kinésithérapie facture surtout en tiers payant : les mutualités paient souvent plusieurs factures en un seul virement, parfois amputé d’un refus, et savoir ce qui a réellement été payé oblige à tout croiser à la main.",
+        en: "A physiotherapy practice mostly bills insurers directly: they often pay several invoices in a single transfer, sometimes minus a rejection, and knowing what has actually been paid means cross-checking everything by hand.",
       },
       problem: {
         fr: "Un premier outil existait, sans tests, et ne lisait qu’un seul format bancaire.",
@@ -1349,8 +1292,12 @@ export const PROJECTS: Project[] = [
       ],
       results: [
         {
-          fr: "En alpha chez un cabinet pilote",
-          en: "In alpha at a pilot practice",
+          fr: "Disponible sur acquito.be, en alpha chez un cabinet pilote",
+          en: "Available at acquito.be, in alpha at a pilot practice",
+        },
+        {
+          fr: "Site public en français, néerlandais, allemand et anglais",
+          en: "Public site in French, Dutch, German and English",
         },
         {
           fr: "Plus de 1 100 tests automatisés côté serveur",
@@ -1552,8 +1499,8 @@ export const PORTFOLIO = {
       en: "Work: software, AI and projects | Silexio",
     },
     description: {
-      fr: "SCALENEO, Acquito, un assistant RAG, Reelmark, BridgeMark : contexte, architecture, stack et statut réel de chaque projet développé par Silexio.",
-      en: "SCALENEO, Acquito, a RAG assistant, Reelmark, BridgeMark: context, architecture, stack and actual status of every project built by Silexio.",
+      fr: "Acquito, un assistant RAG, Reelmark, BridgeMark : contexte, architecture, stack et statut réel de chaque projet développé par Silexio.",
+      en: "Acquito, a RAG assistant, Reelmark, BridgeMark: context, architecture, stack and actual status of every project built by Silexio.",
     },
   },
   title: { fr: "Réalisations", en: "Work" },

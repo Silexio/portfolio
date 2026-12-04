@@ -242,8 +242,8 @@ export const SERVICE_PAGES: ServicePage[] = [
           en: "Is my data safe?",
         },
         a: {
-          fr: "Elles restent chez vous chaque fois que c’est possible. Dans l’outil livré à un cabinet de kinésithérapie, le bilan est lu et calculé dans le navigateur du praticien ; seul l’export en tableur passe par le serveur, le temps de fabriquer le fichier, sans que rien n’y soit enregistré. Quand un hébergement est nécessaire, les données sont sauvegardées, surveillées, et vous savez toujours où elles se trouvent.",
-          en: "It stays on your side whenever possible. In the tool delivered to a physiotherapy practice, the assessment is read and computed in the practitioner’s browser; only the spreadsheet export goes through the server, just long enough to build the file, and nothing is stored there. When hosting is needed, the data is backed up, monitored, and you always know where it lives.",
+          fr: "Elles restent chez vous chaque fois que c’est possible, et on n’en garde que le nécessaire. Acquito, qui traite les paiements de cabinets de kinésithérapie, ne conserve ni numéro national, ni adresse, ni diagnostic, chiffre ses sauvegardes et en teste la restauration. Quand un hébergement est nécessaire, vous savez toujours où se trouvent vos données.",
+          en: "It stays on your side whenever possible, and only what is needed is kept. Acquito, which handles payments for physiotherapy practices, keeps no national number, address or diagnosis, encrypts its backups and tests their restore. When hosting is needed, you always know where your data lives.",
         },
       },
     ],

@@ -55,7 +55,7 @@ test.describe("Dedicated pages", () => {
     test(`${path} lists every project with its case`, async ({ page }) => {
       await page.goto(path);
       await expect(page.locator("h1")).toHaveCount(1);
-      await expect(page.locator("article.case")).toHaveCount(6);
+      await expect(page.locator("article.case")).toHaveCount(5);
       await expect(page.locator("article#acquito .chip")).toHaveText("Alpha");
       await expect(page.locator(".lang-switch").first()).toHaveAttribute(
         "href",
@@ -76,7 +76,7 @@ test.describe("Dedicated pages", () => {
       .first()
       .getByRole("link", { name: /Voir la fiche/ })
       .click();
-    await expect(page).toHaveURL(/\/fr\/portfolio#scaleneo$/);
-    await expect(page.locator("#scaleneo")).toBeInViewport();
+    await expect(page).toHaveURL(/\/fr\/portfolio#acquito$/);
+    await expect(page.locator("#acquito")).toBeInViewport();
   });
 });
