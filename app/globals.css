@@ -274,6 +274,7 @@ button {
    décollée des bords, les marges verticales de deux panneaux voisins fusionnant. */
 .panel,
 .domain,
+.example,
 .service-hero__art,
 .booking-action__card,
 .fallback__card {
@@ -1373,15 +1374,20 @@ button {
   flex: none;
   width: min(100%, 684px);
 }
-.domain-art--connect svg {
+.domain-art--ai svg,
+.domain-art--infra svg {
   width: clamp(480px, 100%, 684px);
 }
 .domain-art--automate .art-paper {
   fill: url(#art-lit-automate);
 }
-.domain-art--connect .art-paper,
-.domain-art--connect .art-hub {
-  fill: url(#art-lit-connect);
+.domain-art--ai .art-paper,
+.domain-art--ai .art-hub {
+  fill: url(#art-lit-ai);
+}
+.domain-art--infra .art-paper,
+.domain-art--infra .art-hub {
+  fill: url(#art-lit-infra);
 }
 .domain-art--repair .art-paper {
   fill: url(#art-lit-repair);
@@ -2485,6 +2491,41 @@ button {
 .asset__note {
   font-size: var(--fs-small);
   color: var(--muted);
+}
+/* Ce qui est mis en place et ce qu'on y gagne, côte à côte : la réponse en face du problème. */
+.outcome {
+  display: grid;
+  gap: var(--s-5);
+}
+@media (min-width: 900px) {
+  .outcome {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-6);
+  }
+}
+.outcome__col {
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+}
+.outcome .situations {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-1-5);
+}
+/* Un exemple n'est pas une référence : il porte son étiquette et reste une surface calme. */
+.example {
+  display: grid;
+  gap: var(--s-1);
+  max-width: 44em;
+  margin-top: var(--s-5);
+  padding: var(--s-4);
+}
+.related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-3);
+  margin-top: var(--s-4);
 }
 .steps {
   display: grid;

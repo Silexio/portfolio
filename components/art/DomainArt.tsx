@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
+import { AiArt } from "@/components/art/AiArt";
 import { AutomateArt } from "@/components/art/AutomateArt";
 import { BuildArt } from "@/components/art/BuildArt";
-import { ConnectArt } from "@/components/art/ConnectArt";
+import { InfraArt } from "@/components/art/InfraArt";
 import { RepairArt } from "@/components/art/RepairArt";
 import { WebsiteArt } from "@/components/art/WebsiteArt";
 import type { ArtId } from "@/lib/data";
@@ -25,9 +26,10 @@ export function DomainArt({ id, lang }: DomainArtProps) {
 }
 
 const ART_BY_DOMAIN: Record<ArtId, (props: { lang: Locale }) => ReactNode> = {
-  automate: AutomateArt,
-  connect: ConnectArt,
   build: BuildArt,
+  ai: AiArt,
+  automate: AutomateArt,
+  infra: InfraArt,
   repair: RepairArt,
   website: WebsiteArt,
 };

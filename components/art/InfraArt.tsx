@@ -12,10 +12,14 @@ const NODES = [
   { x: 176, y: 153 },
 ];
 
-export function ConnectArt({ lang }: { lang: Locale }) {
+/**
+ * Ce qui tourne en production, relié à une seule personne qui veille : chaque impulsion qui
+ * remonte une liaison est un contrôle de santé qui revient.
+ */
+export function InfraArt({ lang }: { lang: Locale }) {
   return (
     <svg viewBox="0 0 684 420" fill="none">
-      <ArtLight id="connect" />
+      <ArtLight id="infra" />
       <path
         className="art-spoke"
         d={NODES.map((node) => `M${HUB.x} ${HUB.y}L${node.x} ${node.y}`).join(
@@ -61,7 +65,7 @@ export function ConnectArt({ lang }: { lang: Locale }) {
             y={node.y + 7}
             textAnchor="middle"
           >
-            {t(ART.apps[i], lang)}
+            {t(ART.infra[i], lang)}
           </text>
         </g>
       ))}

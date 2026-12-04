@@ -6,7 +6,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { t } from "@/lib/i18n/utils";
 import { servicePage, servicePath } from "@/lib/services";
 
-/** Trois panneaux qu'on comprend en une seconde : un verbe, une promesse, une image. */
+/** Quatre panneaux qu'on comprend en une seconde : le métier, un verbe, une promesse, une image. */
 export function Solutions({ lang }: { lang: Locale }) {
   const i18n = I18N.solutions;
   return (
@@ -15,6 +15,7 @@ export function Solutions({ lang }: { lang: Locale }) {
         {DOMAINS.map((domain, i) => (
           <Reveal key={domain.id} className="domain" delay={i * 60}>
             <div className="domain__text">
+              <p className="eyebrow">{domain.category}</p>
               <h2 className="title">{t(domain.title, lang)}</h2>
               <p className="lead">{t(domain.lead, lang)}</p>
               <Btn
@@ -38,15 +39,6 @@ export function Solutions({ lang }: { lang: Locale }) {
           href={servicePath(servicePage("website"), lang)}
         >
           {t(i18n.websiteLink, lang)}
-        </a>
-      </p>
-      <p className="solutions__support">
-        {t(i18n.supportLead, lang)}{" "}
-        <a
-          className="link link--accent"
-          href={servicePath(servicePage("support"), lang)}
-        >
-          {t(i18n.supportLink, lang)}
         </a>
       </p>
     </div>

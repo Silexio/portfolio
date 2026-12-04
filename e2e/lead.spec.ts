@@ -60,6 +60,13 @@ test.describe("Lead form", () => {
     await expect(form.getByLabel(/Temps perdu/)).toBeVisible();
   });
 
+  test("a dedicated page pre-selects its own request type", async ({
+    page,
+  }) => {
+    const form = await openForm(page, "/fr/ia-appliquee");
+    await expect(form.getByLabel(/Votre demande concerne/)).toHaveValue("ai");
+  });
+
   test("the IT support page asks no time range and tags its source", async ({
     page,
   }) => {

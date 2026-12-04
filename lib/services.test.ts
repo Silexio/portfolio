@@ -54,6 +54,36 @@ describe("service pages", () => {
       }
   });
 
+  it("explain each of the four core services: problem, solution, gain, example", () => {
+    for (const domain of DOMAINS) {
+      const page = servicePage(domain.service);
+      expect(page.situations.length).toBeGreaterThan(0);
+      expect(page.solution?.length).toBeGreaterThan(0);
+      expect(page.benefits?.length).toBeGreaterThan(0);
+      expect(page.example).toBeDefined();
+    }
+  });
+
+  it("link only to other existing pages", () => {
+    for (const page of SERVICE_PAGES)
+      for (const id of page.related ?? []) {
+        expect(id).not.toBe(page.id);
+        expect(() => servicePage(id)).not.toThrow();
+      }
+  });
+
+  it("never use a title the site cannot legally claim", () => {
+    const text = JSON.stringify(SERVICE_PAGES).toLowerCase();
+    for (const word of [
+      "indépendant",
+      "independent",
+      "freelance",
+      "ingénieur",
+      "engineer",
+    ])
+      expect(text).not.toContain(word);
+  });
+
   it("are reachable from every domain card", () => {
     for (const domain of DOMAINS)
       expect(() => servicePage(domain.service)).not.toThrow();

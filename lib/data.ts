@@ -96,7 +96,7 @@ export type ServicePageId =
 
 export const I18N = {
   nav: {
-    solutions: { fr: "Solutions", en: "Solutions" },
+    solutions: { fr: "Services", en: "Services" },
     work: { fr: "Réalisations", en: "Work" },
     offers: { fr: "Tarifs", en: "Pricing" },
     faq: { fr: "Questions", en: "FAQ" },
@@ -135,14 +135,6 @@ export const I18N = {
   },
   solutions: {
     more: { fr: "En savoir plus", en: "Learn more" },
-    supportLead: {
-      fr: "Un ordinateur qui rame, une imprimante ou un wifi capricieux ?",
-      en: "A slow computer, a stubborn printer or flaky wifi?",
-    },
-    supportLink: {
-      fr: "C’est par ici : dépannage informatique",
-      en: "This way: IT support",
-    },
     websiteLead: {
       fr: "Pas encore de site, ou un site qui ne vous ressemble plus ?",
       en: "No website yet, or one that no longer looks like you?",
@@ -305,6 +297,10 @@ export const I18N = {
     home: { fr: "Accueil", en: "Home" },
     offers: { fr: "Les offres concernées", en: "Related offers" },
     step: { fr: "Étape {n}", en: "Step {n}" },
+    solution: { fr: "Ce que je mets en place", en: "What I put in place" },
+    benefits: { fr: "Ce que vous y gagnez", en: "What you gain" },
+    example: { fr: "Exemple", en: "Example" },
+    related: { fr: "À lire aussi", en: "Read next" },
     coverage: { fr: "Où j’interviens", en: "Where I work" },
     coverageSub: {
       fr: "Sur place dans ces communes et leurs environs, à distance partout ailleurs en Belgique.",
@@ -592,22 +588,45 @@ export const LEAD_EMAILS = {
   },
 } as const;
 
-export type DomainId = "automate" | "connect" | "build";
+export type DomainId = "build" | "ai" | "automate" | "infra";
 
-/** Les planches disponibles. « repair » n'a pas de panneau sur l'accueil, seulement sa page. */
+/** Les planches disponibles. « repair » et « website » n'ont pas de panneau sur l'accueil, seulement leur page. */
 export type ArtId = DomainId | "repair" | "website";
 
 type Domain = {
   id: DomainId;
+  /** Le nom du métier, en anglais dans les deux langues : c'est la signature de la marque. */
+  category: string;
   title: Bilingual;
   lead: Bilingual;
   service: ServicePageId;
 };
 
-/** Les trois familles de problèmes que Silexio règle, chacune comprise d’un coup d'œil grâce à son illustration. */
+/** Les quatre métiers de Silexio, chacun compris d’un coup d'œil grâce à son illustration. */
 export const DOMAINS: Domain[] = [
   {
+    id: "build",
+    category: "Software Engineering",
+    title: { fr: "Construire", en: "Build" },
+    lead: {
+      fr: "L’outil métier qu’aucun éditeur ne vend.",
+      en: "The business tool no vendor sells.",
+    },
+    service: "software",
+  },
+  {
+    id: "ai",
+    category: "Applied AI",
+    title: { fr: "Comprendre", en: "Understand" },
+    lead: {
+      fr: "Vos documents répondent, sources à l’appui.",
+      en: "Your documents answer, sources included.",
+    },
+    service: "ai",
+  },
+  {
     id: "automate",
+    category: "Intelligent Automation",
     title: { fr: "Automatiser", en: "Automate" },
     lead: {
       fr: "Les PDF se recopient seuls dans Excel.",
@@ -616,22 +635,14 @@ export const DOMAINS: Domain[] = [
     service: "automation",
   },
   {
-    id: "connect",
-    title: { fr: "Connecter", en: "Connect" },
+    id: "infra",
+    category: "Infrastructure & DevOps",
+    title: { fr: "Héberger", en: "Host" },
     lead: {
-      fr: "Vos logiciels se parlent enfin.",
-      en: "Your software finally talks to each other.",
+      fr: "En ligne, surveillé, sauvegardé.",
+      en: "Online, monitored, backed up.",
     },
-    service: "automation",
-  },
-  {
-    id: "build",
-    title: { fr: "Construire", en: "Build" },
-    lead: {
-      fr: "L’outil métier qu’aucun logiciel ne vend.",
-      en: "The business tool no vendor sells.",
-    },
-    service: "software",
+    service: "infra",
   },
 ];
 
@@ -703,18 +714,27 @@ export const ART = {
     { fr: "copier-coller", en: "copy-paste" },
     { fr: "relances à la main", en: "manual reminders" },
     { fr: "rapport du lundi", en: "Monday report" },
-    { fr: "doubles saisies", en: "double entry" },
-    { fr: "Excel partagé", en: "shared spreadsheet" },
+    { fr: "mêmes questions", en: "same questions" },
+    { fr: "PDF à relire", en: "PDFs to reread" },
     { fr: "e-mails triés un à un", en: "emails sorted one by one" },
     { fr: "factures ressaisies", en: "re-typed invoices" },
   ],
-  apps: [
-    { fr: "Facturation", en: "Invoicing" },
-    { fr: "Comptabilité", en: "Accounting" },
-    { fr: "Site web", en: "Website" },
-    { fr: "CRM", en: "CRM" },
-    { fr: "Peppol", en: "Peppol" },
+  infra: [
+    { fr: "Serveur", en: "Server" },
+    { fr: "Sauvegardes", en: "Backups" },
+    { fr: "Surveillance", en: "Monitoring" },
+    { fr: "Certificat", en: "Certificate" },
+    { fr: "Mises à jour", en: "Updates" },
   ],
+  ai: {
+    docs: [
+      { fr: "Contrats", en: "Contracts" },
+      { fr: "Procédures", en: "Procedures" },
+      { fr: "Dossiers", en: "Files" },
+    ],
+    answer: { fr: "Réponse", en: "Answer" },
+    source: { fr: "contrat.pdf · p. 12", en: "contract.pdf · p. 12" },
+  },
   site: {
     cta: { fr: "Demander un devis", en: "Request a quote" },
     inbox: { fr: "Vos demandes", en: "Your enquiries" },
@@ -836,6 +856,18 @@ export const PEPPOL_FAQ: FaqEntry = {
   },
 };
 
+/** Partagée entre l’accueil et la page infrastructure : un seul périmètre du suivi. */
+export const CARE_FAQ: FaqEntry = {
+  q: {
+    fr: "Que comprend le suivi mensuel ?",
+    en: "What does the monthly care plan include?",
+  },
+  a: {
+    fr: "Surveillance, sauvegardes, mises à jour contrôlées, petites corrections, vérification du domaine et du certificat, et un rapport synthétique. Le support y est non urgent. Ce forfait ne couvre pas une refonte, une nouvelle fonctionnalité importante ni une astreinte 24 h/24 : ces besoins font l’objet d’un devis à part. Le périmètre exact est écrit dans le contrat.",
+    en: "Monitoring, backups, controlled updates, small fixes, domain and certificate checks, and a short report. Support is non-urgent. The plan does not cover a redesign, a major new feature or round-the-clock standby: those are quoted separately. The exact scope is written into the contract.",
+  },
+};
+
 export const FAQ: FaqEntry[] = [
   {
     q: { fr: "Combien ça coûte ?", en: "How much does it cost?" },
@@ -844,16 +876,7 @@ export const FAQ: FaqEntry[] = [
       en: "The first conversation is free. Each following step has a published price, from the diagnostic to the business software: see pricing above. The exact amount is set in writing before we start — never a surprise invoice along the way.",
     },
   },
-  {
-    q: {
-      fr: "Que comprend le suivi mensuel ?",
-      en: "What does the monthly care plan include?",
-    },
-    a: {
-      fr: "Surveillance, sauvegardes, mises à jour contrôlées, petites corrections, vérification du domaine et du certificat, et un rapport synthétique. Le support y est non urgent. Ce forfait ne couvre pas une refonte, une nouvelle fonctionnalité importante ni une astreinte 24 h/24 : ces besoins font l’objet d’un devis à part. Le périmètre exact est écrit dans le contrat.",
-      en: "Monitoring, backups, controlled updates, small fixes, domain and certificate checks, and a short report. Support is non-urgent. The plan does not cover a redesign, a major new feature or round-the-clock standby: those are quoted separately. The exact scope is written into the contract.",
-    },
-  },
+  CARE_FAQ,
   {
     q: {
       fr: "Comment savoir si ma tâche peut être automatisée ?",

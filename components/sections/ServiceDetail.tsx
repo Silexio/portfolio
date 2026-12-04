@@ -10,9 +10,12 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { COVERAGE, I18N } from "@/lib/data";
 import type { Locale } from "@/lib/i18n/config";
 import { fill, t } from "@/lib/i18n/utils";
-import type { ServicePage } from "@/lib/services";
+import { servicePage, servicePath, type ServicePage } from "@/lib/services";
 
-/** Corps d'une page dédiée : promesse, situations, démarche, offres ou zone, FAQ, formulaire. */
+/**
+ * Corps d'une page dédiée : promesse, situations (le problème), ce qui est mis en place et ce
+ * qu'on y gagne, un exemple, la démarche, la preuve, les offres ou la zone, la FAQ, le formulaire.
+ */
 export function ServiceDetail({
   page,
   lang,
@@ -89,6 +92,71 @@ export function ServiceDetail({
           </Reveal>
         </div>
       </section>
+
+      {(page.solution || page.benefits) && (
+        <section className="section" aria-labelledby="outcome-title">
+          <div className="wrap">
+            <div className="outcome">
+              {[
+                {
+                  id: "outcome-title",
+                  title: i18n.solution,
+                  points: page.solution,
+                },
+                {
+                  id: "benefits-title",
+                  title: i18n.benefits,
+                  points: page.benefits,
+                },
+              ].map(
+                (column, col) =>
+                  column.points && (
+                    <Reveal
+                      key={column.id}
+                      className="outcome__col"
+                      delay={col * 60}
+                    >
+                      <h2 id={column.id} className="subtitle">
+                        {t(column.title, lang)}
+                      </h2>
+                      <ul className="situations">
+                        {column.points.map((point, i) => (
+                          <li key={point.fr} style={cssVars({ "--i": i })}>
+                            {t(point, lang)}
+                          </li>
+                        ))}
+                      </ul>
+                    </Reveal>
+                  ),
+              )}
+            </div>
+            {page.example && (
+              <Reveal className="example" delay={120}>
+                <p className="eyebrow">{t(i18n.example, lang)}</p>
+                <p>{t(page.example, lang)}</p>
+              </Reveal>
+            )}
+            {page.related && (
+              <p className="related">
+                <span className="eyebrow">{t(i18n.related, lang)}</span>
+                {page.related.map((id) => {
+                  const neighbour = servicePage(id);
+                  return (
+                    <Btn
+                      key={id}
+                      href={servicePath(neighbour, lang)}
+                      variant="accent"
+                      icon="arrow"
+                    >
+                      {t(neighbour.name, lang)}
+                    </Btn>
+                  );
+                })}
+              </p>
+            )}
+          </div>
+        </section>
+      )}
 
       <section className="section" aria-labelledby="steps-title">
         <div className="wrap">
