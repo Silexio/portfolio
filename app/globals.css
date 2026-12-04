@@ -1686,6 +1686,19 @@ button {
   align-items: center;
   gap: 4px;
 }
+/* Les points gardent leur cible de 24 px (WCAG 2.5.8) : quand ils ne tiennent plus à côté des
+   flèches, ils passent sur leur propre ligne plutôt que de pousser la page hors de l'écran. */
+@container (max-width: 380px) {
+  .carousel__controls {
+    flex-wrap: wrap;
+    row-gap: var(--s-1);
+  }
+  .carousel__dots {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
 .carousel__dot {
   display: inline-flex;
   align-items: center;
@@ -1941,6 +1954,9 @@ button {
 
 /* La contribution open source se cite sous les réalisations, pas dans « Qui je suis » :
    c'est un commit, pas un parcours. Discret, donc, mais vérifiable en un clic. */
+.work__all {
+  margin-top: var(--s-3);
+}
 .work__contribution {
   margin-top: var(--s-3);
   max-width: 70ch;
@@ -2576,6 +2592,48 @@ button {
   margin-top: var(--s-1);
 }
 
+/* Réalisations : une fiche par projet, la capture en regard du texte quand il y en a une. */
+.portfolio {
+  padding-block: var(--s-6) var(--section-y);
+}
+.portfolio__lead {
+  max-width: 68ch;
+  margin-top: var(--s-3);
+}
+.portfolio__group {
+  margin-top: var(--s-6);
+}
+.case {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--border);
+}
+@media (min-width: 1024px) {
+  .case--shot {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    align-items: start;
+    gap: var(--s-6);
+  }
+}
+.case__body {
+  display: grid;
+  gap: var(--s-3);
+  max-width: 70ch;
+}
+.case__label {
+  margin-bottom: var(--s-1);
+  font: 600 var(--fs-ui) / 1.2 var(--font-title);
+  color: var(--heading);
+}
+.case .situations {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-1);
+}
+.portfolio__cta {
+  margin-top: var(--s-6);
+}
 .legal {
   padding-block: var(--s-6) var(--section-y);
 }

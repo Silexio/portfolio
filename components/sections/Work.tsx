@@ -8,11 +8,12 @@ import type { Locale } from "@/lib/i18n/config";
 import { fill, t } from "@/lib/i18n/utils";
 import { monthlyHoursSaved } from "@/lib/roi";
 
-/** Diaporama de tous les projets livrés : les diapositives sont rendues ici, le carrousel ne pilote que le défilement. */
+/** Diaporama de tous les projets : les diapositives sont rendues ici, le carrousel ne pilote que le défilement. Chaque projet renvoie à sa fiche sur /portfolio. */
 export function Work({ lang }: { lang: Locale }) {
   const i18n = I18N.work;
   const newTab = t(I18N.a11y.newTab, lang);
   const total = String(PROJECTS.length);
+  const portfolio = `/${lang}/portfolio`;
 
   return (
     <section id="work" className="section work" aria-labelledby="work-title">
@@ -118,6 +119,13 @@ export function Work({ lang }: { lang: Locale }) {
                         {t(i18n.code, lang)}
                       </Btn>
                     )}
+                    <Btn
+                      href={`${portfolio}#${project.id}`}
+                      variant="link"
+                      srHint={project.name}
+                    >
+                      {t(i18n.details, lang)}
+                    </Btn>
                   </div>
                 </div>
               </div>
@@ -126,6 +134,11 @@ export function Work({ lang }: { lang: Locale }) {
         </Carousel>
       </Reveal>
       <div className="wrap">
+        <p className="work__all">
+          <Btn href={portfolio} variant="accent" icon="arrow">
+            {t(i18n.all, lang)}
+          </Btn>
+        </p>
         <p className="work__contribution">
           {t(i18n.contribution, lang)}{" "}
           <Btn

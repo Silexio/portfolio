@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DOMAINS, OFFERS } from "@/lib/data";
+import { DOMAINS, META, OFFERS, PORTFOLIO } from "@/lib/data";
 import { LOCALES } from "@/lib/i18n/config";
 import { t } from "@/lib/i18n/utils";
 import {
@@ -10,7 +10,7 @@ import {
   serviceSlugs,
 } from "@/lib/services";
 
-const RESERVED = ["legal", "booking"];
+const RESERVED = ["legal", "booking", "portfolio"];
 
 describe("service pages", () => {
   it("use unique slugs per language that never shadow a static route", () => {
@@ -51,6 +51,14 @@ describe("service pages", () => {
       for (const lang of LOCALES) {
         expect(t(page.meta.title, lang).length).toBeLessThanOrEqual(60);
         expect(t(page.meta.description, lang).length).toBeLessThanOrEqual(160);
+      }
+  });
+
+  it("keep the home and portfolio metadata within the same limits", () => {
+    for (const meta of [META, PORTFOLIO.meta])
+      for (const lang of LOCALES) {
+        expect(t(meta.title, lang).length).toBeLessThanOrEqual(60);
+        expect(t(meta.description, lang).length).toBeLessThanOrEqual(160);
       }
   });
 

@@ -154,9 +154,11 @@ export const I18N = {
   work: {
     title: { fr: "Ce qui tourne déjà", en: "Already up and running" },
     lead: {
-      fr: "Un outil livré à un client, et des projets personnels menés jusqu’au bout.",
-      en: "A tool delivered to a client, and personal projects taken all the way.",
+      fr: "Un outil livré à un client, des produits Silexio et des projets personnels menés jusqu’au bout. Chaque statut dit où en est le projet, sans arrondir.",
+      en: "A tool delivered to a client, Silexio products and personal projects taken all the way. Each status says where the project stands, without rounding up.",
     },
+    all: { fr: "Toutes les réalisations en détail", en: "Every project in detail" },
+    details: { fr: "Voir la fiche", en: "Read the case" },
     label: { fr: "Réalisations", en: "Work" },
     carousel: { fr: "carrousel", en: "carousel" },
     slide: { fr: "diapositive", en: "slide" },
@@ -171,9 +173,12 @@ export const I18N = {
     code: { fr: "Voir le code", en: "View the code" },
     install: { fr: "Installer", en: "Install" },
     client: { fr: "Projet client", en: "Client project" },
+    product: { fr: "Produit Silexio", en: "Silexio product" },
     personal: { fr: "Projet personnel", en: "Personal project" },
     status: {
       production: { fr: "En production", en: "In production" },
+      alpha: { fr: "Alpha", en: "Alpha" },
+      ready: { fr: "Prêt, pas encore installé", en: "Ready, not yet installed" },
       shipped: { fr: "Livré", en: "Shipped" },
       wip: { fr: "En cours", en: "In progress" },
     },
@@ -1183,7 +1188,7 @@ export const REVIEWS: Review[] = [
 /** En dessous de ce nombre d’avis, la plateforme reste masquée : « 1 avis » dessert plus qu’il ne prouve. */
 export const MIN_REVIEWS = 3;
 
-type ProjectStatus = "production" | "shipped" | "wip";
+type ProjectStatus = "production" | "alpha" | "ready" | "shipped" | "wip";
 
 type ProjectShot = {
   src: string;
@@ -1192,7 +1197,20 @@ type ProjectShot = {
   height: number;
 };
 
-type ProjectKind = "client" | "personal";
+type ProjectKind = "client" | "product" | "personal";
+
+/**
+ * Fiche détaillée d'un projet, affichée sur /portfolio. Chaque ligne doit se vérifier dans le code,
+ * en ligne ou dans un dépôt : pas de nombre d'utilisateurs, pas de gain chiffré non mesuré, aucune
+ * donnée tirée d'un client. `problem` manque quand le projet est né d'un besoin personnel.
+ */
+type ProjectCase = {
+  context: Bilingual;
+  problem?: Bilingual;
+  solution: Bilingual;
+  architecture: Bilingual[];
+  results: Bilingual[];
+};
 
 type Project = {
   id: string;
@@ -1209,11 +1227,14 @@ type Project = {
   shot?: ProjectShot;
   /** Temps rendu au client, affiché seulement une fois ses trois chiffres fournis (cf. lib/roi.ts). */
   roi?: Roi;
+  /** Absente = le projet n'a qu'une carte résumée sur /portfolio. */
+  case?: ProjectCase;
 };
 
 /**
- * Projets livrés, dans l’ordre du diaporama. `site` ou `repo` vide masque le lien correspondant —
- * ne jamais publier l’URL d’un outil livré chez un client sans son accord.
+ * Projets, dans l’ordre du diaporama : client, produits, personnels. `site` ou `repo` vide masque
+ * le lien correspondant — ne jamais publier l’URL d’un outil livré chez un client sans son accord.
+ * Statuts et faits relevés dans les dépôts et en ligne le 2026-12-04.
  */
 export const PROJECTS: Project[] = [
   {
@@ -1226,8 +1247,8 @@ export const PROJECTS: Project[] = [
     install: "",
     stack: ["Next.js", "TypeScript", "Tailwind", "Recharts"],
     summary: {
-      fr: "Un bilan de lombalgie déposé, les scores et l’hypothèse clinique en sortent calculés — sans que le fichier quitte le navigateur.",
-      en: "Drop in a low-back-pain assessment, get the scores and the clinical hypothesis back — without the file ever leaving the browser.",
+      fr: "Un bilan de lombalgie déposé, les scores et l’hypothèse clinique en sortent calculés — la lecture et les calculs se font dans le navigateur.",
+      en: "Drop in a low-back-pain assessment, get the scores and the clinical hypothesis back — reading and computing happen in the browser.",
     },
     shot: {
       src: "/work/scaleneo.webp",
@@ -1239,6 +1260,168 @@ export const PROJECTS: Project[] = [
       },
     },
     roi: { minutesBefore: null, minutesAfter: null, reportsPerWeek: null },
+    case: {
+      context: {
+        fr: "Un cabinet de kinésithérapie remplit ses bilans de lombalgie dans un logiciel qui les exporte en fichier texte.",
+        en: "A physiotherapy practice fills in its low-back-pain assessments in software that exports them as a text file.",
+      },
+      problem: {
+        fr: "Il fallait en tirer des scores, des drapeaux rouges et un suivi d’un bilan à l’autre, sans envoyer de données de patients sur un serveur pour les calculer.",
+        en: "Scores, red flags and follow-up from one assessment to the next had to come out of it, without sending patient data to a server to compute them.",
+      },
+      solution: {
+        fr: "Une application web qui lit la fiche dans le navigateur, calcule les scores et les seuils de changement cliniquement significatif, et propose une hypothèse clinique par des règles explicites et testées — pas par une IA.",
+        en: "A web application that reads the file in the browser, computes the scores and the clinically meaningful change thresholds, and suggests a clinical hypothesis through explicit, tested rules — not through AI.",
+      },
+      architecture: [
+        {
+          fr: "Next.js et TypeScript, déployé sur Cloudflare",
+          en: "Next.js and TypeScript, deployed on Cloudflare",
+        },
+        {
+          fr: "Lecture et calculs dans le navigateur, bilans gardés sur l’ordinateur du praticien",
+          en: "Reading and computing in the browser, assessments kept on the practitioner’s computer",
+        },
+        {
+          fr: "Export CSV, Excel ou JSON fabriqué par le serveur en mémoire, sans rien enregistrer",
+          en: "CSV, Excel or JSON export built by the server in memory, with nothing stored",
+        },
+        {
+          fr: "Serveur MCP en bêta : un assistant IA appelle les mêmes calculs que l’application",
+          en: "MCP server in beta: an AI assistant calls the same calculations as the app",
+        },
+      ],
+      results: [
+        {
+          fr: "En production sur scaleneo.silexio.be",
+          en: "In production at scaleneo.silexio.be",
+        },
+        {
+          fr: "Calculs et hypothèse couverts par des tests automatisés",
+          en: "Calculations and hypothesis covered by automated tests",
+        },
+      ],
+    },
+  },
+  {
+    id: "acquito",
+    name: "Acquito",
+    status: "alpha",
+    kind: "product",
+    site: "https://acquito.be",
+    repo: "",
+    install: "",
+    stack: ["Django", "Next.js", "PostgreSQL", "Docker"],
+    summary: {
+      fr: "Rapprocher les prestations facturées, les virements reçus et les refus des mutualités, pour qu’un cabinet de kinés sache ce qui a vraiment été payé.",
+      en: "Match billed treatments, incoming transfers and insurer rejections, so a physiotherapy practice knows what has actually been paid.",
+    },
+    case: {
+      context: {
+        fr: "Dans un cabinet de kinésithérapie, savoir quelles prestations les mutualités ont réellement payées oblige à croiser à la main le logiciel de facturation, les extraits bancaires et les refus.",
+        en: "In a physiotherapy practice, knowing which treatments the insurers have actually paid means cross-checking the billing software, bank statements and rejections by hand.",
+      },
+      problem: {
+        fr: "Un premier outil existait, sans tests, et ne lisait qu’un seul format bancaire.",
+        en: "A first tool existed, without tests, and it read a single bank format.",
+      },
+      solution: {
+        fr: "Un logiciel en ligne qui importe l’export de facturation et les extraits bancaires, puis rapproche chaque paiement selon des niveaux de preuve. Les cas ambigus partent en vérification humaine, motivée et annulable ; les relances aux mutualités sont préparées, jamais envoyées seules.",
+        en: "Online software that imports the billing export and bank statements, then matches each payment by levels of evidence. Ambiguous cases go to human review, with a reason and a way to undo; reminders to insurers are prepared, never sent on their own.",
+      },
+      architecture: [
+        {
+          fr: "Django et Django REST Framework pour le métier, Next.js pour l’interface",
+          en: "Django and Django REST Framework for the business logic, Next.js for the interface",
+        },
+        {
+          fr: "PostgreSQL, Docker Compose et Caddy, hébergés chez Infomaniak",
+          en: "PostgreSQL, Docker Compose and Caddy, hosted at Infomaniak",
+        },
+        {
+          fr: "Double authentification et rôles distincts, dont un accès comptable sans noms de patients",
+          en: "Two-factor authentication and separate roles, including an accountant view without patient names",
+        },
+        {
+          fr: "Données réduites au nécessaire, sauvegardes chiffrées et restauration testée",
+          en: "Data kept to the minimum, encrypted backups and tested restores",
+        },
+      ],
+      results: [
+        {
+          fr: "En alpha chez un cabinet pilote",
+          en: "In alpha at a pilot practice",
+        },
+        {
+          fr: "Plus de 1 100 tests automatisés côté serveur",
+          en: "Over 1,100 automated server-side tests",
+        },
+        {
+          fr: "Recette sur des cas réels : aucun faux rattachement constaté face à l’outil précédent",
+          en: "Acceptance on real cases: no false match found against the previous tool",
+        },
+      ],
+    },
+  },
+  {
+    id: "rag",
+    name: "Assistant RAG",
+    status: "ready",
+    kind: "product",
+    site: "",
+    repo: "",
+    install: "",
+    stack: ["Python", "PostgreSQL", "pgvector", "Ollama"],
+    summary: {
+      fr: "Un assistant qui répond à partir des documents d’une entreprise, cite le fichier et la page, et refuse quand la réponse n’y est pas.",
+      en: "An assistant that answers from a company’s own documents, cites the file and page, and declines when the answer isn’t there.",
+    },
+    case: {
+      context: {
+        fr: "Une PME accumule contrats, procédures et dossiers. Retrouver une réponse précise prend du temps, et un assistant généraliste invente quand il ne sait pas.",
+        en: "A small business piles up contracts, procedures and files. Finding a precise answer takes time, and a general-purpose assistant makes things up when it doesn’t know.",
+      },
+      problem: {
+        fr: "Il fallait une IA qui reste dans les documents de l’entreprise, qui montre sa source et qui ne fasse sortir aucune donnée.",
+        en: "The AI had to stay within the company’s documents, show its source and let no data out.",
+      },
+      solution: {
+        fr: "Un socle installé sur une machine du client : les documents sont découpés et indexés, chaque question retrouve les passages utiles, et le modèle ne répond qu’à partir d’eux, citation contrôlée à l’appui. Sous un seuil de confiance, il refuse.",
+        en: "A foundation installed on the client’s own machine: documents are split and indexed, each question retrieves the relevant passages, and the model answers only from them, with a checked citation. Below a confidence threshold, it declines.",
+      },
+      architecture: [
+        {
+          fr: "Extraction des documents avec docling",
+          en: "Document extraction with docling",
+        },
+        {
+          fr: "Modèles open source servis par Ollama, sur la machine du client",
+          en: "Open-source models served by Ollama, on the client’s machine",
+        },
+        {
+          fr: "PostgreSQL avec pgvector et recherche plein texte en français",
+          en: "PostgreSQL with pgvector and French full-text search",
+        },
+        {
+          fr: "Citations fichier et page vérifiées avant affichage, chiffres contrôlés contre la source",
+          en: "File-and-page citations checked before display, figures verified against the source",
+        },
+      ],
+      results: [
+        {
+          fr: "Qualité mesurée avant chaque version sur un jeu de questions : refus justes, aucune réponse sans citation",
+          en: "Quality measured before each release on a question set: correct refusals, no answer without a citation",
+        },
+        {
+          fr: "Près de 280 tests automatisés",
+          en: "Nearly 280 automated tests",
+        },
+        {
+          fr: "Code propriétaire, pas encore installé chez un client",
+          en: "Proprietary code, not yet installed at a client’s",
+        },
+      ],
+    },
   },
   {
     id: "reelmark",
@@ -1248,7 +1431,7 @@ export const PROJECTS: Project[] = [
     site: "https://reelmark.silexio.be",
     repo: "https://github.com/TheSawkit/reelmark",
     install: "",
-    stack: ["Next.js", "TypeScript", "TMDB"],
+    stack: ["Next.js", "TypeScript", "Supabase", "TMDB"],
     summary: {
       fr: "Suivre et organiser tous les films et séries que vous avez vus.",
       en: "Track and organise every film and show you have watched.",
@@ -1262,6 +1445,44 @@ export const PROJECTS: Project[] = [
         en: "Reelmark dashboard: a featured show, then the row of episodes left to finish.",
       },
     },
+    case: {
+      context: {
+        fr: "Un projet personnel mené comme un produit : suivre ce qu’on regarde, être prévenu des nouveaux épisodes, retrouver ses envies.",
+        en: "A personal project run like a product: keep track of what you watch, hear about new episodes, find your watchlist again.",
+      },
+      solution: {
+        fr: "Une application web installable, avec comptes, bibliothèque, notifications des nouveaux épisodes et suggestions calculées à partir de vos propres choix. Un serveur MCP, par lien privé, permet à un assistant IA de lire et de mettre à jour votre bibliothèque.",
+        en: "An installable web app with accounts, a library, new-episode notifications and suggestions computed from your own choices. An MCP server, behind a private link, lets an AI assistant read and update your library.",
+      },
+      architecture: [
+        {
+          fr: "Next.js et TypeScript, application installable (PWA)",
+          en: "Next.js and TypeScript, installable app (PWA)",
+        },
+        {
+          fr: "Supabase pour l’authentification et la base PostgreSQL",
+          en: "Supabase for authentication and the PostgreSQL database",
+        },
+        {
+          fr: "Films et séries via l’API de TMDB",
+          en: "Films and shows through the TMDB API",
+        },
+        {
+          fr: "Serveur MCP à six outils, accessible par une clé privée",
+          en: "Six-tool MCP server, reached through a private key",
+        },
+      ],
+      results: [
+        {
+          fr: "En ligne sur reelmark.silexio.be",
+          en: "Live at reelmark.silexio.be",
+        },
+        {
+          fr: "Plus d’une centaine de fichiers de tests, unitaires et de bout en bout",
+          en: "Over a hundred test files, unit and end-to-end",
+        },
+      ],
+    },
   },
   {
     id: "bridgemark",
@@ -1271,10 +1492,40 @@ export const PROJECTS: Project[] = [
     site: "",
     repo: "https://github.com/TheSawkit/BridgeMark",
     install: "https://github.com/TheSawkit/BridgeMark/releases/latest",
-    stack: ["Swift", "SwiftUI", "macOS 13+"],
+    stack: ["Swift", "SwiftUI", "macOS 14+"],
     summary: {
       fr: "Transférer ses favoris Safari vers Chrome, Brave ou Edge en un clic.",
       en: "Move your Safari bookmarks to Chrome, Brave or Edge in one click.",
+    },
+    case: {
+      context: {
+        fr: "Un utilitaire macOS né d’un besoin personnel : garder sa barre de favoris Safari en changeant de navigateur.",
+        en: "A macOS utility born from a personal need: keeping your Safari bookmarks bar when switching browsers.",
+      },
+      solution: {
+        fr: "Une application native qui exporte la barre de favoris de Safari vers Brave, Chrome, Edge, Opera, Vivaldi ou Arc, en fusion ou en remplacement, avec une sauvegarde avant toute écriture et un refus d’écrire si le navigateur est ouvert.",
+        en: "A native app that exports the Safari bookmarks bar to Brave, Chrome, Edge, Opera, Vivaldi or Arc, merging or replacing, with a backup before any write and a refusal to write while the browser is open.",
+      },
+      architecture: [
+        {
+          fr: "Swift 6 et SwiftUI, application native",
+          en: "Swift 6 and SwiftUI, native app",
+        },
+        {
+          fr: "Tout reste sur le Mac : aucune donnée envoyée",
+          en: "Everything stays on the Mac: no data sent anywhere",
+        },
+        {
+          fr: "Image disque signée et notarisée par Apple",
+          en: "Disk image signed and notarised by Apple",
+        },
+      ],
+      results: [
+        {
+          fr: "Version 1.0 publiée sur GitHub, sous licence MIT",
+          en: "Version 1.0 released on GitHub, under the MIT licence",
+        },
+      ],
     },
   },
   {
@@ -1292,3 +1543,33 @@ export const PROJECTS: Project[] = [
     },
   },
 ];
+
+/** Libellés de la page /portfolio. */
+export const PORTFOLIO = {
+  meta: {
+    title: {
+      fr: "Réalisations : logiciels, IA et projets | Silexio",
+      en: "Work: software, AI and projects | Silexio",
+    },
+    description: {
+      fr: "SCALENEO, Acquito, un assistant RAG, Reelmark, BridgeMark : contexte, architecture, stack et statut réel de chaque projet développé par Silexio.",
+      en: "SCALENEO, Acquito, a RAG assistant, Reelmark, BridgeMark: context, architecture, stack and actual status of every project built by Silexio.",
+    },
+  },
+  title: { fr: "Réalisations", en: "Work" },
+  lead: {
+    fr: "Ce qui est livré, ce qui est en alpha, ce qui attend son premier client : chaque fiche dit où en est le projet, comment il est construit, et ce qui se vérifie.",
+    en: "What is shipped, what is in alpha, what is waiting for its first client: each case says where the project stands, how it is built, and what can be checked.",
+  },
+  groups: {
+    client: { fr: "Projets clients", en: "Client projects" },
+    product: { fr: "Produits Silexio", en: "Silexio products" },
+    personal: { fr: "Projets personnels", en: "Personal projects" },
+  },
+  context: { fr: "Contexte", en: "Context" },
+  problem: { fr: "Le problème", en: "The problem" },
+  solution: { fr: "La solution", en: "The solution" },
+  architecture: { fr: "Architecture", en: "Architecture" },
+  results: { fr: "Ce qui se vérifie", en: "What can be checked" },
+  stack: { fr: "Stack", en: "Stack" },
+} as const;

@@ -6,6 +6,11 @@ import { SERVICE_PAGES, servicePath } from "@/lib/services";
 const PATHS = [
   { path: "", priority: 1 as const, changeFrequency: "monthly" as const },
   {
+    path: "/portfolio",
+    priority: 0.7 as const,
+    changeFrequency: "monthly" as const,
+  },
+  {
     path: "/legal",
     priority: 0.3 as const,
     changeFrequency: "yearly" as const,

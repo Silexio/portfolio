@@ -47,4 +47,36 @@ test.describe("Dedicated pages", () => {
     await expect(page).toHaveURL(/\/fr\/logiciel-metier$/);
     await expect(page.locator("h1")).toContainText("logiciel sur mesure");
   });
+
+  for (const { path, other } of [
+    { path: "/fr/portfolio", other: "/en/portfolio" },
+    { path: "/en/portfolio", other: "/fr/portfolio" },
+  ])
+    test(`${path} lists every project with its case`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator("article.case")).toHaveCount(6);
+      await expect(page.locator("article#acquito .chip")).toHaveText("Alpha");
+      await expect(page.locator(".lang-switch").first()).toHaveAttribute(
+        "href",
+        other,
+      );
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      );
+      expect(overflow).toBe(0);
+    });
+
+  test("each carousel slide opens its own case", async ({ page }) => {
+    await page.goto("/fr");
+    await page
+      .locator("#work .project")
+      .first()
+      .getByRole("link", { name: /Voir la fiche/ })
+      .click();
+    await expect(page).toHaveURL(/\/fr\/portfolio#scaleneo$/);
+    await expect(page.locator("#scaleneo")).toBeInViewport();
+  });
 });
