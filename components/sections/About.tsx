@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { cssVars } from "@/lib/css";
 import { Btn } from "@/components/ui/Btn";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
@@ -41,6 +42,17 @@ export function About({ lang }: { lang: Locale }) {
                   <h3 className="heading-sm">{t(step.title, lang)}</h3>
                   <p>{t(step.body, lang)}</p>
                 </div>
+              </li>
+            ))}
+          </ul>
+
+          <h3 className="heading-sm about__principles-title">
+            {t(ABOUT.principlesTitle, lang)}
+          </h3>
+          <ul className="situations about__principles">
+            {ABOUT.principles.map((principle, i) => (
+              <li key={principle.fr} style={cssVars({ "--i": i })}>
+                {t(principle, lang)}
               </li>
             ))}
           </ul>

@@ -14,7 +14,7 @@ test.describe("Lead form", () => {
     const form = await openForm(page);
     const submit = form.getByRole("button", { name: "Envoyer" });
     await expect(submit).toBeDisabled();
-    await form.getByLabel("La tâche").fill("Trop court");
+    await form.getByLabel("Votre projet").fill("Trop court");
     await form.getByLabel("Votre email").fill("patron@entreprise.be");
     await expect(submit).toBeDisabled();
   });
@@ -27,7 +27,7 @@ test.describe("Lead form", () => {
     });
     const form = await openForm(page);
     await form
-      .getByLabel("La tâche")
+      .getByLabel("Votre projet")
       .fill(
         "Chaque vendredi, on recopie les bons de livraison PDF dans Excel.",
       );
@@ -93,7 +93,7 @@ test.describe("Lead form", () => {
     );
     const form = await openForm(page);
     await form
-      .getByLabel("La tâche")
+      .getByLabel("Votre projet")
       .fill(
         "Chaque vendredi, on recopie les bons de livraison PDF dans Excel.",
       );

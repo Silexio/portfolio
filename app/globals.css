@@ -1247,6 +1247,10 @@ button {
 .hero__title {
   max-width: 17em;
 }
+.hero__lead {
+  max-width: 34em;
+  color: var(--muted);
+}
 .hero__accent {
   color: var(--accent-ink);
 }
@@ -1916,6 +1920,14 @@ button {
 }
 .about__step-text p {
   color: var(--muted);
+}
+/* Cinq principes courts, en puces facettées comme les situations des pages dédiées. */
+.about__principles-title {
+  margin-top: var(--s-1);
+}
+.about__principles {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-1);
 }
 /* Deux profils publics, en pilules : un lien souligné se perdait sous le parcours, et un
    bouton plein volerait la hiérarchie au CTA de la page. */

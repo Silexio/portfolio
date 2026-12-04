@@ -6,12 +6,12 @@ import type { Roi } from "@/lib/roi";
 
 export const META = {
   title: {
-    fr: "Automatisation et logiciels métier pour PME — Hainaut",
-    en: "Automation & custom software for SMEs in Belgium",
+    fr: "Développement logiciel et IA appliquée en Belgique | Silexio",
+    en: "Software engineering & applied AI in Belgium | Silexio",
   },
   description: {
-    fr: "J’automatise les tâches qui font perdre du temps aux PME du Hainaut : Excel, PDF, e-mails, facturation Peppol. Intégrations et logiciels métier sur mesure.",
-    en: "I automate the tasks that eat small businesses' time: spreadsheets, PDFs, email, Peppol invoicing. Integrations and custom business software, in Belgium.",
+    fr: "Logiciels sur mesure, IA appliquée (assistants sur vos documents, agents, intégration de LLM) et automatisation pour les PME belges. Basé dans le Hainaut.",
+    en: "Custom software, applied AI (document assistants, agents, LLM integration) and intelligent automation for Belgian SMEs. Based in Hainaut, Belgium.",
   },
 } satisfies Record<string, Bilingual>;
 
@@ -114,16 +114,23 @@ export const I18N = {
   },
   hero: {
     eyebrow: {
-      fr: "Silexio — studio de développement, Hainaut",
-      en: "Silexio — software studio in Hainaut, Belgium",
+      fr: "Software Engineering · Applied AI · Intelligent Automation",
+      en: "Software Engineering · Applied AI · Intelligent Automation",
     },
     titleA: {
-      fr: "La tâche que vous refaites chaque semaine",
-      en: "The task you redo every week",
+      fr: "Des logiciels sur mesure,",
+      en: "Custom software,",
     },
-    titleB: { fr: "peut disparaître.", en: "can disappear." },
-    cta: { fr: "Montrez-moi la tâche", en: "Show me the task" },
-    pricing: { fr: "Voir les tarifs", en: "See pricing" },
+    titleB: {
+      fr: "et de l’IA là où elle sert vraiment.",
+      en: "and AI where it actually helps.",
+    },
+    lead: {
+      fr: "Applications métier, intégration d’IA et automatisations pour les entreprises belges — du problème au système livré, documenté, qui vous appartient.",
+      en: "Business applications, AI integration and automation for Belgian businesses — from the problem to a delivered, documented system you own.",
+    },
+    cta: { fr: "Parler de mon projet", en: "Tell me about your project" },
+    work: { fr: "Voir les réalisations", en: "See the work" },
     rating: {
       fr: "{score} · {count} avis {platform}",
       en: "{score} · {count} {platform} reviews",
@@ -213,12 +220,12 @@ export const I18N = {
     },
   },
   contact: {
-    title: { fr: "Montrez‑moi la tâche", en: "Show me the task" },
+    title: { fr: "Parlez-moi\nde votre projet.", en: "Tell me about\nyour project." },
     sub: {
-      fr: "Quelques lignes suffisent. Réponse sous 24 h, premier avis gratuit.",
-      en: "A few lines are enough. Reply within 24 hours, first opinion free.",
+      fr: "Ce qui coince, ce que vous voudriez à la place. Réponse sous 24 h, premier avis gratuit.",
+      en: "What gets in the way, what you’d like instead. Reply within 24 hours, first opinion free.",
     },
-    task: { fr: "La tâche", en: "The task" },
+    task: { fr: "Votre projet", en: "Your project" },
     taskPlaceholder: {
       fr: "Ex. : chaque vendredi, on recopie les bons de livraison PDF dans un tableau Excel pour préparer la facturation.",
       en: "E.g. every Friday we copy PDF delivery notes into a spreadsheet to prepare invoicing.",
@@ -913,8 +920,8 @@ export const FAQ: FaqEntry[] = [
       en: "What can artificial intelligence actually do for me?",
     },
     a: {
-      fr: "Du temps, pas de la magie. Trier automatiquement les demandes qui arrivent par mail, extraire les informations d’un PDF au lieu de les recopier, rédiger un premier jet de réponse, résumer des documents longs. Je ne vous vendrai jamais de l’IA là où un simple script fait le travail pour bien moins cher.",
-      en: "Time, not magic. Automatically sorting incoming email requests, pulling data out of a PDF instead of re-typing it, drafting a first reply, summarising long documents. I’ll never sell you AI where a plain script does the job for far less.",
+      fr: "Du temps, pas de la magie. Trier les demandes qui arrivent par mail, extraire les informations d’un PDF au lieu de les recopier, répondre à partir de vos documents en citant la source, préparer un premier jet. Vos données ne partent chez un fournisseur d’IA que si vous le décidez : les modèles peuvent tourner chez vous. Et je ne vous vendrai jamais de l’IA là où un simple script fait le travail pour bien moins cher.",
+      en: "Time, not magic. Sorting incoming email requests, pulling data out of a PDF instead of re-typing it, answering from your own documents with the source cited, drafting a first version. Your data only goes to an AI provider if you decide so: the models can run at your office. And I’ll never sell you AI where a plain script does the job for far less.",
     },
   },
   PEPPOL_FAQ,
@@ -1070,12 +1077,27 @@ const STORY: StoryStep[] = [
     },
     {
       icon: "spark",
-      title: { fr: "Une approche terrain", en: "A ground-level approach" },
+      title: { fr: "Puis l’IA appliquée", en: "Then applied AI" },
       body: {
-        fr: "Avec Silexio, je garde cette approche : comprendre votre façon de travailler, améliorer l’existant quand c’est pertinent, puis livrer un outil clair que vous restez libre de faire évoluer.",
-        en: "With Silexio, I keep that approach: understand how you work, improve what you already have when it makes sense, and deliver a clear tool you remain free to evolve.",
+        fr: "Aujourd’hui, j’y ajoute l’IA quand elle sert : un assistant qui répond sur vos documents en citant ses sources, un outil métier qu’un assistant IA interroge directement. La règle ne change pas : comprendre d’abord, puis livrer un outil clair que vous restez libre de faire évoluer.",
+        en: "Today I add AI where it helps: an assistant that answers from your documents and cites its sources, a business tool an AI assistant can query directly. The rule hasn’t changed: understand first, then deliver a clear tool you remain free to evolve.",
       },
     },
+];
+
+/** Les principes affichés : chacun est tenu par une pratique visible ailleurs sur le site. */
+const PRINCIPLES: Bilingual[] = [
+  { fr: "Comprendre avant de développer", en: "Understand before building" },
+  {
+    fr: "La bonne technologie, pas la plus à la mode",
+    en: "The right technology, not the trendiest",
+  },
+  { fr: "Pas d’IA là où un script suffit", en: "No AI where a script will do" },
+  {
+    fr: "Des systèmes que d’autres peuvent maintenir",
+    en: "Systems someone else can maintain",
+  },
+  { fr: "Vos données restent les vôtres", en: "Your data stays yours" },
 ];
 
 type Proof = { id: SocialId; label: Bilingual; url: string };
@@ -1100,10 +1122,12 @@ export const ABOUT = {
     en: "A person, not a switchboard",
   },
   lead: {
-    fr: "Nicolas Wieckiewicz, développeur full-stack à Chapelle-lez-Herlaimont. J’aide les PME à automatiser leurs tâches répétitives et à créer des outils adaptés à leur métier, du premier échange au code livré.",
-    en: "Nicolas Wieckiewicz, full-stack developer in Chapelle-lez-Herlaimont. I help small businesses automate repetitive work and build tools that fit their needs, from the first conversation to the delivered code.",
+    fr: "Nicolas Wieckiewicz, développeur full-stack spécialisé en IA appliquée et en automatisation, à Chapelle-lez-Herlaimont. Je conçois des logiciels, des intégrations d’IA et des automatisations pour les PME, du premier échange au code livré.",
+    en: "Nicolas Wieckiewicz, full-stack developer specialised in applied AI and automation, in Chapelle-lez-Herlaimont, Belgium. I design software, AI integrations and automation for small businesses, from the first conversation to the delivered code.",
   },
   story: STORY,
+  principlesTitle: { fr: "Ma façon de travailler", en: "How I work" },
+  principles: PRINCIPLES,
   /**
    * Profils publics où un inconnu vérifie le parcours sans avoir à me croire. Liste vide =
    * la rangée disparaît. Ne jamais y mettre une promesse maison : seul compte ce qui se

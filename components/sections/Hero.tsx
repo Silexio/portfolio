@@ -27,12 +27,15 @@ export function Hero({ lang }: { lang: Locale }) {
             stagger={140}
           />
         </h1>
-        <div className="cta-row hero-reveal" style={revealDelay(360)}>
+        <p className="lead hero__lead hero-reveal" style={revealDelay(300)}>
+          {t(i18n.lead, lang)}
+        </p>
+        <div className="cta-row hero-reveal" style={revealDelay(380)}>
           <Btn href="#contact" icon="arrow">
             {t(i18n.cta, lang)}
           </Btn>
-          <Btn href="#offers" variant="link">
-            {t(i18n.pricing, lang)}
+          <Btn href="#work" variant="link">
+            {t(i18n.work, lang)}
           </Btn>
         </div>
         <Rating lang={lang} />
@@ -60,7 +63,7 @@ function Rating({ lang }: { lang: Locale }) {
   const date = longDate(review.checkedOn, lang);
 
   return (
-    <p className="hero__rating hero-reveal" style={revealDelay(460)}>
+    <p className="hero__rating hero-reveal" style={revealDelay(480)}>
       <Btn
         href={review.url}
         variant="link"
