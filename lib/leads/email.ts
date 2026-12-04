@@ -3,14 +3,17 @@ import { BRAND } from "@/lib/brand";
 import { esc, nl2br, row, shell, type Mail } from "@/lib/booking/email";
 import {
   HOURS_LABEL,
+  TOPIC_LABEL,
   type LeadHours,
   type LeadSource,
+  type LeadTopic,
 } from "@/lib/leads/constants";
 import type { Locale } from "@/lib/i18n/config";
 import { fill, t } from "@/lib/i18n/utils";
 
 export type LeadMailData = {
   task: string;
+  topic?: LeadTopic;
   hours?: LeadHours;
   email: string;
   source: LeadSource;
@@ -27,6 +30,8 @@ export function leadOwnerEmail(data: LeadMailData): Mail {
     [f.locale, data.locale.toUpperCase()],
     [f.email, data.email],
   ];
+  if (data.topic)
+    fields.push([f.topic, t(I18N.lead[TOPIC_LABEL[data.topic]], "fr")]);
   if (data.hours)
     fields.push([f.hours, t(I18N.lead[HOURS_LABEL[data.hours]], "fr")]);
 

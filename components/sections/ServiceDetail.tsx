@@ -170,7 +170,7 @@ export function ServiceDetail({
       <Contact
         lang={lang}
         source={page.id}
-        askHours={page.askHours}
+        askTopic={page.askTopic}
         copy={page.contact}
       />
     </>

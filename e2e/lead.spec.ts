@@ -31,6 +31,7 @@ test.describe("Lead form", () => {
       .fill(
         "Chaque vendredi, on recopie les bons de livraison PDF dans Excel.",
       );
+    await form.getByLabel(/Votre demande concerne/).selectOption("automation");
     await form.getByLabel(/Temps perdu/).selectOption("3to10");
     await form.getByLabel("Votre email").fill("patron@entreprise.be");
     await form.getByRole("button", { name: "Envoyer" }).click();
@@ -42,10 +43,21 @@ test.describe("Lead form", () => {
     expect(payload).toHaveProperty("company", "");
     expect(payload).toMatchObject({
       source: "home",
+      topic: "automation",
       hours: "3to10",
       locale: "fr",
       turnstileToken: "e2e-token",
     });
+  });
+
+  test("asks the time lost only for an automation", async ({ page }) => {
+    const form = await openForm(page);
+    const topic = form.getByLabel(/Votre demande concerne/);
+    await expect(form.getByLabel(/Temps perdu/)).toHaveCount(0);
+    await topic.selectOption("ai");
+    await expect(form.getByLabel(/Temps perdu/)).toHaveCount(0);
+    await topic.selectOption("automation");
+    await expect(form.getByLabel(/Temps perdu/)).toBeVisible();
   });
 
   test("the IT support page asks no time range and tags its source", async ({
@@ -58,6 +70,7 @@ test.describe("Lead form", () => {
     });
     const form = await openForm(page, "/fr/depannage");
     await expect(form.getByLabel(/Temps perdu/)).toHaveCount(0);
+    await expect(form.getByLabel(/Votre demande concerne/)).toHaveCount(0);
     await form
       .getByLabel("La panne")
       .fill("Mon portable reste bloqué sur un écran noir depuis hier.");

@@ -30,6 +30,18 @@ describe("leadSchema", () => {
     ).toBe(false);
   });
 
+  it("accepts only known request types, and none at all", () => {
+    expect(leadSchema.safeParse({ ...base, topic: "ai" }).success).toBe(true);
+    expect(leadSchema.safeParse({ ...base, topic: "takeover" }).success).toBe(
+      true,
+    );
+    expect(leadSchema.safeParse({ ...base, topic: "support" }).success).toBe(
+      false,
+    );
+    const r = leadSchema.safeParse(base);
+    expect(r.success && r.data.topic).toBeUndefined();
+  });
+
   it("accepts only known time ranges and sources", () => {
     expect(leadSchema.safeParse({ ...base, hours: "3to10" }).success).toBe(
       true,

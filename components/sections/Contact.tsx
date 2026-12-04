@@ -14,7 +14,7 @@ import type { ServiceContact } from "@/lib/services";
 type ContactProps = {
   lang: Locale;
   source?: LeadSource;
-  askHours?: boolean;
+  askTopic?: boolean;
   /** Textes propres à une page dédiée. Absent = ceux de l'accueil. */
   copy?: ServiceContact;
 };
@@ -22,7 +22,7 @@ type ContactProps = {
 export function Contact({
   lang,
   source = "home",
-  askHours = true,
+  askTopic = true,
   copy,
 }: ContactProps) {
   const i18n = I18N.contact;
@@ -42,7 +42,7 @@ export function Contact({
           <LeadForm
             lang={lang}
             source={source}
-            askHours={askHours}
+            askTopic={askTopic}
             siteKey={TURNSTILE_SITE_KEY}
             taskLabel={t(copy?.task ?? i18n.task, lang)}
             taskPlaceholder={t(

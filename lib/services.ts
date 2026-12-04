@@ -48,8 +48,8 @@ export type ServicePage = {
   faq: FaqEntry[];
   /** Surcharge du bloc de contact. Absente = celui de l’accueil. */
   contact?: ServiceContact;
-  /** Le temps perdu par semaine n’a de sens que pour une tâche à automatiser, pas pour une panne. */
-  askHours: boolean;
+  /** Faux sur le dépannage : une panne n'a pas de type de demande à choisir. */
+  askTopic: boolean;
 };
 
 const SITUATIONS_TITLE: Bilingual = {
@@ -231,7 +231,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         },
       },
     ],
-    askHours: true,
+    askTopic: true,
   },
   {
     id: "software",
@@ -364,7 +364,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         },
       },
     ],
-    askHours: true,
+    askTopic: true,
   },
   {
     id: "website",
@@ -523,7 +523,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         en: "E.g. I fit roofs, I have no website, and I want to come up when someone searches for a roofer in my area.",
       },
     },
-    askHours: false,
+    askTopic: true,
   },
   {
     id: "support",
@@ -676,7 +676,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         en: "E.g. my laptop turns on but has been stuck on a black screen since yesterday.",
       },
     },
-    askHours: false,
+    askTopic: false,
   },
 ];
 

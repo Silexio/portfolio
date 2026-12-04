@@ -15,12 +15,35 @@ export function isLeadHours(value: string): value is LeadHours {
 
 export const LEAD_SOURCES = [
   "home",
-  "automation",
   "software",
+  "ai",
+  "automation",
+  "infra",
   "website",
   "support",
 ] as const satisfies readonly ("home" | ServicePageId)[];
 export type LeadSource = (typeof LEAD_SOURCES)[number];
+
+/** Ce que le visiteur dit chercher. Le dépannage n'en fait pas partie : sa page ne pose pas la question. */
+export const LEAD_TOPICS = [
+  "software",
+  "ai",
+  "automation",
+  "infra",
+  "website",
+  "advice",
+  "takeover",
+] as const;
+export type LeadTopic = (typeof LEAD_TOPICS)[number];
+
+export function isLeadTopic(value: string): value is LeadTopic {
+  return (LEAD_TOPICS as readonly string[]).includes(value);
+}
+
+/** Le temps perdu par semaine ne se mesure que pour une tâche à automatiser. */
+export function asksHours(topic: LeadTopic | ""): boolean {
+  return topic === "automation";
+}
 
 /** Clé du libellé de chaque tranche, dans `I18N.lead` comme dans les libellés résolus du formulaire. */
 export const HOURS_LABEL = {
@@ -30,3 +53,14 @@ export const HOURS_LABEL = {
   gt10: "hoursGt10",
   unknown: "hoursUnknown",
 } as const satisfies Record<LeadHours, string>;
+
+/** Clé du libellé de chaque type de demande, dans `I18N.lead`. */
+export const TOPIC_LABEL = {
+  software: "topicSoftware",
+  ai: "topicAi",
+  automation: "topicAutomation",
+  infra: "topicInfra",
+  website: "topicWebsite",
+  advice: "topicAdvice",
+  takeover: "topicTakeover",
+} as const satisfies Record<LeadTopic, string>;

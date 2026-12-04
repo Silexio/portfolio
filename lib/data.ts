@@ -87,8 +87,10 @@ export const SOCIALS: { id: SocialId; label: string; url: string }[] = [
 
 /** Pages dédiées (contenu dans lib/services.ts). L’identifiant sert aussi de source au formulaire. */
 export type ServicePageId =
-  | "automation"
   | "software"
+  | "ai"
+  | "automation"
+  | "infra"
   | "website"
   | "support";
 
@@ -252,6 +254,24 @@ export const I18N = {
     },
   },
   lead: {
+    topic: { fr: "Votre demande concerne", en: "Your request is about" },
+    topicPlaceholder: { fr: "Je choisis…", en: "Pick one…" },
+    topicSoftware: {
+      fr: "Un logiciel ou une application",
+      en: "Software or an application",
+    },
+    topicAi: { fr: "Un projet d’IA", en: "An AI project" },
+    topicAutomation: { fr: "Une automatisation", en: "An automation" },
+    topicInfra: {
+      fr: "Hébergement et infrastructure",
+      en: "Hosting and infrastructure",
+    },
+    topicWebsite: { fr: "Un site internet", en: "A website" },
+    topicAdvice: { fr: "Un conseil technique", en: "Technical advice" },
+    topicTakeover: {
+      fr: "La reprise d’un projet existant",
+      en: "Taking over an existing project",
+    },
     taskHint: {
       fr: "Quelques lignes suffisent (20 caractères minimum).",
       en: "A few lines are enough (20 characters minimum).",
@@ -536,7 +556,7 @@ export const BOOKING_ACTION = {
 } as const;
 
 /**
- * Emails du formulaire « Montrez-moi la tâche ». La notification propriétaire est toujours en
+ * Emails du formulaire de demande. La notification propriétaire est toujours en
  * français et indique la langue du prospect ; l’accusé de réception ne reprend jamais le texte
  * saisi, sinon le formulaire servirait de relais pour envoyer n’importe quoi à n’importe qui.
  */
@@ -545,7 +565,8 @@ export const LEAD_EMAILS = {
     subject: "Nouvelle demande ({source}) — {email}",
     heading: "Nouvelle demande depuis le site",
     fields: {
-      task: "Tâche",
+      task: "Demande",
+      topic: "Type de demande",
       hours: "Temps perdu / semaine",
       email: "Email",
       source: "Page",
@@ -562,8 +583,10 @@ export const LEAD_EMAILS = {
   },
   sources: {
     home: "Accueil",
+    software: "Logiciel sur mesure",
+    ai: "IA appliquée",
     automation: "Automatisation",
-    software: "Logiciel métier",
+    infra: "Infrastructure",
     website: "Site internet",
     support: "Dépannage",
   },

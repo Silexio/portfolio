@@ -11,18 +11,24 @@ import type { LeadLabels } from "@/lib/data";
 import {
   HOURS_LABEL,
   LEAD_HOURS,
+  LEAD_TOPICS,
   TASK_MAX,
   TASK_MIN,
+  TOPIC_LABEL,
+  asksHours,
   isLeadHours,
+  isLeadTopic,
   type LeadHours,
   type LeadSource,
+  type LeadTopic,
 } from "@/lib/leads/constants";
 import type { Locale } from "@/lib/i18n/config";
 
 type LeadFormProps = {
   lang: Locale;
   source: LeadSource;
-  askHours: boolean;
+  /** Faux sur le dépannage : une panne n'a pas de type de demande. */
+  askTopic: boolean;
   siteKey: string;
   taskLabel: string;
   taskPlaceholder: string;
@@ -40,14 +46,15 @@ const ERROR_BY_CODE: Record<string, ErrorKey> = {
 };
 
 /**
- * Formulaire « Montrez-moi la tâche ». Turnstile n'est monté qu'au premier focus : aucun script
+ * Formulaire de demande. Le type est pré-choisi sur une page dédiée, d'après la page elle-même ;
+ * le temps perdu par semaine n'apparaît que pour une automatisation. Turnstile n'est monté qu'au premier focus : aucun script
  * tiers n'est chargé tant que le visiteur n'a pas commencé à écrire. Un jeton Turnstile ne sert
  * qu'une fois, d'où le remontage du widget (`attempt`) après chaque échec.
  */
 export function LeadForm({
   lang,
   source,
-  askHours,
+  askTopic,
   siteKey,
   taskLabel,
   taskPlaceholder,
@@ -55,6 +62,9 @@ export function LeadForm({
   labels,
 }: LeadFormProps) {
   const id = useId();
+  const [topic, setTopic] = useState<LeadTopic | "">(
+    askTopic && isLeadTopic(source) ? source : "",
+  );
   const [task, setTask] = useState("");
   const [hours, setHours] = useState<LeadHours | "">("");
   const [email, setEmail] = useState("");
@@ -79,7 +89,8 @@ export function LeadForm({
     if (!canSubmit) return;
     void send({
       task: task.trim(),
-      hours: hours || undefined,
+      topic: topic || undefined,
+      hours: (asksHours(topic) && hours) || undefined,
       email: email.trim(),
       source,
       locale: lang,
@@ -105,6 +116,31 @@ export function LeadForm({
       onFocus={() => setArmed(true)}
       noValidate
     >
+      {askTopic && (
+        <div className="field">
+          <label htmlFor={`${id}-topic`}>
+            {labels.topic}{" "}
+            <span className="field__optional">({labels.optional})</span>
+          </label>
+          <select
+            id={`${id}-topic`}
+            name="topic"
+            value={topic}
+            onChange={(e) => {
+              const value = e.target.value;
+              setTopic(isLeadTopic(value) ? value : "");
+            }}
+          >
+            <option value="">{labels.topicPlaceholder}</option>
+            {LEAD_TOPICS.map((entry) => (
+              <option key={entry} value={entry}>
+                {labels[TOPIC_LABEL[entry]]}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
       <div className="field">
         <label htmlFor={`${id}-task`}>{taskLabel}</label>
         <textarea
@@ -125,7 +161,7 @@ export function LeadForm({
       </div>
 
       <div className="form__row">
-        {askHours && (
+        {asksHours(topic) && (
           <div className="field">
             <label htmlFor={`${id}-hours`}>
               {labels.hours}{" "}

@@ -21,6 +21,12 @@ describe("leadOwnerEmail", () => {
     expect(mail.subject).toContain("patron@entreprise.be");
   });
 
+  it("names the request type in French", () => {
+    const withTopic = leadOwnerEmail({ ...data, topic: "ai" });
+    expect(withTopic.text).toContain("Type de demande: Un projet d’IA");
+    expect(mail.text).not.toContain("Type de demande");
+  });
+
   it("resolves the time range and the prospect's language", () => {
     expect(mail.text).toContain("3 à 10 heures");
     expect(mail.text).toContain("EN");
