@@ -93,8 +93,8 @@ export const SERVICE_PAGES: ServicePage[] = [
       en: "Custom software built around your business",
     },
     lead: {
-      fr: "Quand aucun logiciel du commerce ne correspond à votre façon de travailler, tout finit dans un Excel partagé que personne n’ose toucher. Je construis l’outil qui manque — application web, logiciel métier, API — ou je reprends celui qui existe : utilisable depuis un ordinateur ou un téléphone, et qui vous appartient.",
-      en: "When no off-the-shelf software fits the way you work, everything ends up in a shared spreadsheet nobody dares touch. I build the missing tool — web application, business software, API — or take over the one you have: usable from a computer or a phone, and yours to keep.",
+      fr: "Quand aucun logiciel du commerce ne correspond à votre façon de travailler, tout finit dans un Excel partagé que personne n’ose toucher. Je construis l’outil qui manque, ou je reprends celui que vous avez : une application web, un logiciel métier, une API, utilisable depuis un ordinateur ou un téléphone, et qui vous appartient.",
+      en: "When no off-the-shelf software fits the way you work, everything ends up in a shared spreadsheet nobody dares touch. I build the missing tool, or take over the one you have: a web application, business software, an API, usable from a computer or a phone, and yours to keep.",
     },
     cta: { fr: "Décrire mon besoin", en: "Describe what I need" },
     art: "build",
@@ -143,8 +143,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         en: "An API so your tools, customers or partners exchange data cleanly",
       },
       {
-        fr: "La reprise et la modernisation d’un logiciel existant, étape par étape, sans tout jeter",
-        en: "Taking over and modernising existing software, step by step, without throwing it all away",
+        fr: "La reprise d’un logiciel existant, modernisé étape par étape en gardant ce qui marche",
+        en: "Taking over existing software and modernising it step by step, keeping what works",
       },
       {
         fr: "Des tests automatisés, une documentation, et le code source qui vous est livré",
@@ -153,12 +153,12 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     benefits: [
       {
-        fr: "Un outil qui suit votre façon de travailler, pas l’inverse",
-        en: "A tool that follows the way you work, not the other way round",
+        fr: "Les écrans suivent votre façon de travailler",
+        en: "The screens follow the way you work",
       },
       {
-        fr: "Une seule source de vérité au lieu de trois fichiers",
-        en: "One source of truth instead of three files",
+        fr: "Un seul endroit à tenir à jour au lieu de trois fichiers",
+        en: "One place to keep up to date instead of three files",
       },
       {
         fr: "Aucune captivité : un autre développeur peut reprendre le code",
@@ -203,7 +203,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         title: { fr: "L’outil est à vous", en: "The tool is yours" },
         body: {
           fr: "Code source livré, documentation comprise, données chez vous quand c’est possible. Vous n’êtes captif de personne, moi compris.",
-          en: "Source code delivered, documentation included, data kept on your side when possible. You’re locked into no one — including me.",
+          en: "Source code delivered, documentation included, data kept on your side when possible. You’re not tied to anyone, me included.",
         },
       },
     ],
@@ -264,12 +264,12 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
     },
     title: {
-      fr: "Intégrer l’IA à votre entreprise, sans tout réinventer",
-      en: "Applied AI that works inside your business",
+      fr: "Une IA branchée sur vos documents et vos outils",
+      en: "AI plugged into your documents and your tools",
     },
     lead: {
-      fr: "Un assistant qui répond à partir de vos documents, un agent qui prépare le travail dans vos outils, un modèle de langage branché à votre logiciel : l’IA sert quand elle lit, trie et résume à votre place. Je l’intègre là où elle fait gagner du temps, avec des réponses qu’on peut vérifier.",
-      en: "An assistant that answers from your documents, an agent that prepares work inside your tools, a language model wired into your software: AI earns its place when it reads, sorts and summarises for you. I integrate it where it saves time, with answers you can check.",
+      fr: "L’IA sert surtout à lire à votre place : des contrats, des procédures, des e-mails qui arrivent par dizaines. Je la branche sur vos documents et sur vos outils, et chaque réponse dit d’où elle vient.",
+      en: "AI is mostly useful for reading in your place: contracts, procedures, emails arriving by the dozen. I plug it into your documents and your tools, and every answer says where it comes from.",
     },
     cta: { fr: "Parler de mon projet IA", en: "Discuss my AI project" },
     art: "ai",
@@ -310,8 +310,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         en: "A language model wired into your software, through its API or the MCP protocol",
       },
       {
-        fr: "Des agents qui lisent, cherchent et préparent dans vos outils — une personne valide avant toute action qui engage",
-        en: "Agents that read, search and prepare inside your tools — a person approves before anything that commits you",
+        fr: "Des agents qui lisent, cherchent et préparent le travail dans vos outils. Rien ne part sans qu’une personne le valide",
+        en: "Agents that read, search and prepare work inside your tools. Nothing goes out until a person approves it",
       },
       {
         fr: "Des modèles open source installés chez vous quand vos données ne doivent pas sortir",
@@ -320,21 +320,21 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     benefits: [
       {
-        fr: "Le temps passé à chercher revient à votre équipe",
-        en: "Time spent searching goes back to your team",
+        fr: "On ne fouille plus trois dossiers pour une seule réponse",
+        en: "Nobody digs through three folders for one answer any more",
       },
       {
-        fr: "Chaque réponse se vérifie en un clic",
-        en: "Every answer can be checked in one click",
+        fr: "Chaque réponse montre la page d’où elle vient",
+        en: "Every answer shows the page it came from",
       },
       {
-        fr: "Vos données restent sous votre contrôle",
-        en: "Your data stays under your control",
+        fr: "Vous décidez si un document sort de chez vous",
+        en: "You decide whether a document leaves your office",
       },
     ],
     example: {
-      fr: "Dans une PME de services, quelqu’un demande « quel préavis prévoit le contrat de ce client ? ». L’assistant répond à partir des contrats, cite la page, et dit qu’il ne sait pas quand la réponse n’y figure pas.",
-      en: "In a service business, someone asks “what notice period does this client’s contract set?”. The assistant answers from the contracts, cites the page, and says it doesn’t know when the answer isn’t there.",
+      fr: "Au bureau, quelqu’un cherche le préavis prévu dans le contrat d’un client. Il pose la question, l’assistant répond, et la page du contrat s’ouvre d’un clic. Si le contrat n’en parle pas, l’assistant le dit.",
+      en: "At the office, someone looks for the notice period in a client’s contract. They ask, the assistant answers, and the contract page opens in one click. If the contract doesn’t say, the assistant says so.",
     },
     related: ["automation", "software"],
     stepsTitle: { fr: "Comment je m’y prends", en: "How I go about it" },
@@ -386,8 +386,8 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       points: [
         {
-          fr: "Tout tourne sur une machine installée chez vous — aucun de vos documents ne part sur internet",
-          en: "Everything runs on a machine installed at your office — none of your documents leave it",
+          fr: "Tout tourne sur une machine installée chez vous. Aucun de vos documents ne part sur internet",
+          en: "Everything runs on a machine installed at your office. None of your documents leave it",
         },
         {
           fr: "Chaque réponse cite le fichier et la page dont elle vient, que vous ouvrez d’un clic pour vérifier",
@@ -412,8 +412,8 @@ export const SERVICE_PAGES: ServicePage[] = [
       {
         q: { fr: "L’IA peut-elle se tromper ?", en: "Can the AI get it wrong?" },
         a: {
-          fr: "Oui, et c’est pour ça que l’outil est construit autour de la vérification : chaque réponse cite sa source, l’outil refuse quand vos documents ne contiennent pas la réponse, et une personne valide toute action qui engage — un envoi, un paiement, une suppression.",
-          en: "Yes, which is why the tool is built around checking: every answer cites its source, the tool declines when your documents don’t hold the answer, and a person approves any action that commits you — sending, paying, deleting.",
+          fr: "Oui, et c’est pour ça que l’outil est construit autour de la vérification : chaque réponse cite sa source, l’outil refuse quand vos documents ne contiennent pas la réponse, et une personne valide toute action qui engage, comme un envoi, un paiement ou une suppression.",
+          en: "Yes, which is why the tool is built around checking: every answer cites its source, the tool declines when your documents don’t hold the answer, and a person approves any action that commits you, such as sending, paying or deleting.",
         },
       },
       {
@@ -494,8 +494,8 @@ export const SERVICE_PAGES: ServicePage[] = [
     situationsTitle: SITUATIONS_TITLE,
     situations: [
       {
-        fr: "Des PDF — bons de commande, factures, rapports — recopiés à la main dans Excel",
-        en: "PDFs — orders, invoices, reports — re-typed by hand into spreadsheets",
+        fr: "Des bons de commande, des factures ou des rapports en PDF, recopiés à la main dans Excel",
+        en: "Orders, invoices or reports in PDF, re-typed by hand into spreadsheets",
       },
       {
         fr: "Le même rapport reconstruit chaque mois à partir de plusieurs fichiers",
@@ -528,8 +528,8 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     solution: [
       {
-        fr: "Des workflows qui relient vos outils — e-mail, tableur, CRM, ERP, facturation — par leurs API ou avec n8n",
-        en: "Workflows that connect your tools — email, spreadsheets, CRM, ERP, invoicing — through their APIs or with n8n",
+        fr: "Des workflows qui relient votre boîte mail, vos tableurs, votre CRM et votre facturation, par leurs API ou avec n8n",
+        en: "Workflows that connect your mailbox, spreadsheets, CRM and invoicing, through their APIs or with n8n",
       },
       {
         fr: "Le traitement de vos documents : les informations d’un PDF ou d’un e-mail extraites et rangées au bon endroit",
@@ -614,8 +614,8 @@ export const SERVICE_PAGES: ServicePage[] = [
           en: "Does it take artificial intelligence?",
         },
         a: {
-          fr: "Pas forcément. Beaucoup de tâches se règlent avec un simple script, moins cher et plus fiable. L’IA sert quand il faut lire un texte libre — un e-mail, un PDF mal structuré — et en extraire l’essentiel.",
-          en: "Not necessarily. Many tasks are solved by a plain script, cheaper and more reliable. AI helps when free text has to be read — an email, a messy PDF — and the essentials pulled out of it.",
+          fr: "Pas forcément. Beaucoup de tâches se règlent avec un simple script, moins cher et plus fiable. L’IA sert quand il faut lire un texte libre, comme un e-mail ou un PDF mal structuré, et en extraire l’essentiel.",
+          en: "Not necessarily. Many tasks are solved by a plain script, cheaper and more reliable. AI helps when free text has to be read, like an email or a messy PDF, and the essentials pulled out of it.",
         },
       },
       {
@@ -661,8 +661,8 @@ export const SERVICE_PAGES: ServicePage[] = [
       en: "Applications online, monitored and backed up",
     },
     lead: {
-      fr: "Un logiciel n’est utile que s’il tourne. Je mets vos applications en conteneurs, j’automatise leur mise en ligne, je les surveille et je teste réellement leurs sauvegardes — pour qu’une panne se voie avant qu’un client ne vous appelle.",
-      en: "Software is only useful if it runs. I containerise your applications, automate their deployment, monitor them and actually test their backups — so an outage shows up before a customer calls you.",
+      fr: "Un logiciel n’est utile que s’il tourne. Je mets vos applications en conteneurs, j’automatise leur mise en ligne, je les surveille et je teste vraiment leurs sauvegardes. Une panne doit se voir avant qu’un client ne vous appelle.",
+      en: "Software is only useful if it runs. I containerise your applications, automate their deployment, monitor them and actually test their backups. An outage should show up before a customer calls you.",
     },
     cta: {
       fr: "Faire le point sur mon infrastructure",
@@ -720,12 +720,12 @@ export const SERVICE_PAGES: ServicePage[] = [
         en: "You know where your data lives and who can reach it",
       },
       {
-        fr: "Une panne se voit, et se répare avant de devenir un problème",
-        en: "An outage gets noticed, and fixed before it becomes a problem",
+        fr: "Une panne est repérée et corrigée sans que vous ayez à la signaler",
+        en: "An outage gets spotted and fixed without you having to report it",
       },
       {
-        fr: "Une mise en ligne devient un non-événement",
-        en: "Deploying becomes a non-event",
+        fr: "Mettre en ligne une nouvelle version ne fait plus peur",
+        en: "Releasing a new version stops being scary",
       },
     ],
     example: {
@@ -795,8 +795,8 @@ export const SERVICE_PAGES: ServicePage[] = [
           en: "Do you work on existing infrastructure?",
         },
         a: {
-          fr: "Oui. Je pars de ce qui existe, je documente ce que je trouve, et je ne change que ce qui doit l’être — sans migration imposée.",
-          en: "Yes. I start from what exists, document what I find, and only change what needs changing — no forced migration.",
+          fr: "Oui. Je pars de ce qui existe, je documente ce que je trouve, et je ne change que ce qui doit l’être. Aucune migration imposée.",
+          en: "Yes. I start from what exists, document what I find, and only change what needs changing. No forced migration.",
         },
       },
       CARE_FAQ,
@@ -933,8 +933,8 @@ export const SERVICE_PAGES: ServicePage[] = [
           en: "Do you guarantee first place on Google?",
         },
         a: {
-          fr: "Non, et personne ne peut le garantir sérieusement : le classement appartient à Google. Ce qui se fait, et que je fais, c’est tout ce dont il tient compte — un site rapide, lisible sur téléphone, des pages qui répondent à une vraie question, et une fiche d’établissement cohérente.",
-          en: "No, and nobody can seriously guarantee it: the ranking belongs to Google. What can be done, and what I do, is everything it takes into account — a fast site, readable on a phone, pages that answer a real question, and a consistent business listing.",
+          fr: "Non, et personne ne peut le garantir sérieusement : le classement appartient à Google. Ce qui se fait, et que je fais, c’est tout ce dont il tient compte : un site rapide, lisible sur téléphone, des pages qui répondent à une vraie question, et une fiche d’établissement cohérente.",
+          en: "No, and nobody can seriously guarantee it: the ranking belongs to Google. What can be done, and what I do, is everything it takes into account: a fast site, readable on a phone, pages that answer a real question, and a consistent business listing.",
         },
       },
       {
@@ -1063,8 +1063,8 @@ export const SERVICE_PAGES: ServicePage[] = [
           en: "I explain what happened",
         },
         body: {
-          fr: "Pour que ça ne se reproduise pas — sans vous facturer le temps passé à expliquer.",
-          en: "So it doesn’t happen again — without charging you for the time spent explaining.",
+          fr: "Pour que ça ne se reproduise pas. Le temps passé à expliquer ne vous est pas facturé.",
+          en: "So it doesn’t happen again. The time spent explaining isn’t billed.",
         },
       },
     ],
@@ -1077,7 +1077,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         },
         a: {
           fr: "Oui. Ordinateur lent, virus, écran bleu, imprimante qui refuse de fonctionner, wifi capricieux, photos à récupérer, nouveau PC à configurer : je traite les particuliers exactement comme les entreprises, sans condescendance et sans facturer le temps passé à vous expliquer.",
-          en: "Yes. Slow computer, viruses, blue screens, a printer that refuses to work, flaky wifi, photos to recover, a new PC to set up: I treat private individuals exactly like businesses — no condescension, and no charging for the time spent explaining.",
+          en: "Yes. Slow computer, viruses, blue screens, a printer that refuses to work, flaky wifi, photos to recover, a new PC to set up: I treat private individuals exactly like businesses: no condescension, and no charging for the time spent explaining.",
         },
       },
       {

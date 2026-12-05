@@ -122,12 +122,12 @@ export const I18N = {
       en: "Custom software,",
     },
     titleB: {
-      fr: "et de l’IA là où elle sert vraiment.",
-      en: "and AI where it actually helps.",
+      fr: "et de l’IA quand elle vous fait gagner des heures.",
+      en: "and AI when it saves you hours.",
     },
     lead: {
-      fr: "Applications métier, intégration d’IA et automatisations pour les entreprises belges — du problème au système livré, documenté, qui vous appartient.",
-      en: "Business applications, AI integration and automation for Belgian businesses — from the problem to a delivered, documented system you own.",
+      fr: "J’écris les outils qui manquent à votre entreprise et j’automatise ce qui se répète. À la fin, le code est à vous.",
+      en: "I write the tools your business is missing and automate what keeps repeating. At the end, the code is yours.",
     },
     cta: { fr: "Parler de mon projet", en: "Tell me about your project" },
     work: { fr: "Voir les réalisations", en: "See the work" },
@@ -209,8 +209,8 @@ export const I18N = {
       en: "i.e. {amount} incl. VAT",
     },
     note: {
-      fr: "Montants hors TVA, à partir de — les tarifs s’adressent à des professionnels, qui récupèrent la TVA. Un particulier ajoute 21 %. Le périmètre exact et le montant définitif sont fixés par écrit avant de commencer, et vous ne payez rien à la commande.",
-      en: "Amounts exclude VAT, starting from — these prices are for businesses, which reclaim VAT. A private customer adds 21%. The exact scope and final amount are set in writing before we start, and you pay nothing on order.",
+      fr: "Montants hors TVA, à partir de. Les tarifs s’adressent à des professionnels, qui récupèrent la TVA. Un particulier ajoute 21 %. Le périmètre exact et le montant définitif sont fixés par écrit avant de commencer, et vous ne payez rien à la commande.",
+      en: "Amounts exclude VAT and are starting prices. They are meant for businesses, which reclaim VAT. A private customer adds 21%. The exact scope and final amount are set in writing before we start, and you pay nothing on order.",
     },
   },
   faq: {
@@ -323,8 +323,8 @@ export const I18N = {
     eyebrow: { fr: "Rendez-vous", en: "Booking" },
     title: { fr: "Réservez\nun créneau.", en: "Book\na slot." },
     subtitle: {
-      fr: "Choisissez un créneau, je vous confirme par email. Visio ou appel — comme vous préférez.",
-      en: "Pick a slot, I confirm by email. Video or call — your choice.",
+      fr: "Choisissez un créneau, je vous confirme par email. Visio ou appel, comme vous préférez.",
+      en: "Pick a slot, I confirm by email. Video or call, your choice.",
     },
     tzNote: {
       fr: "Heures affichées en heure de Bruxelles",
@@ -651,8 +651,8 @@ export const DOMAINS: Domain[] = [
     category: "Infrastructure & DevOps",
     title: { fr: "Héberger", en: "Host" },
     lead: {
-      fr: "En ligne, surveillé, sauvegardé.",
-      en: "Online, monitored, backed up.",
+      fr: "Je suis prévenu avant vos clients.",
+      en: "I hear about it before your customers do.",
     },
     service: "infra",
   },
@@ -860,7 +860,7 @@ export type FaqEntry = {
 export const PEPPOL_FAQ: FaqEntry = {
   q: {
     fr: "La facture électronique Peppol est obligatoire : pouvez-vous m’aider ?",
-    en: "Peppol e-invoicing is now mandatory — can you help?",
+    en: "Peppol e-invoicing is now mandatory. Can you help?",
   },
   a: {
     fr: "Depuis le 1er janvier 2026, les entreprises belges assujetties à la TVA s’échangent leurs factures sous forme électronique structurée, via le réseau Peppol. Je ne remplace pas votre comptable : je branche votre facturation sur le reste de vos outils, pour que les factures entrantes et sortantes ne soient plus retraitées à la main.",
@@ -884,8 +884,8 @@ export const FAQ: FaqEntry[] = [
   {
     q: { fr: "Combien ça coûte ?", en: "How much does it cost?" },
     a: {
-      fr: "Le premier échange est gratuit. Les étapes suivantes ont un prix affiché, du diagnostic au logiciel métier : voyez les tarifs plus haut. Le montant exact est fixé par écrit avant de commencer — jamais de facture surprise en cours de route.",
-      en: "The first conversation is free. Each following step has a published price, from the diagnostic to the business software: see pricing above. The exact amount is set in writing before we start — never a surprise invoice along the way.",
+      fr: "Le premier échange est gratuit. Les étapes suivantes ont un prix affiché, du diagnostic au logiciel métier : voyez les tarifs plus haut. Le montant exact est fixé par écrit avant de commencer. Aucune facture surprise en cours de route.",
+      en: "The first conversation is free. Each following step has a published price, from the diagnostic to the business software: see pricing above. The exact amount is set in writing before we start. No surprise invoice along the way.",
     },
   },
   CARE_FAQ,
@@ -896,13 +896,13 @@ export const FAQ: FaqEntry[] = [
     },
     a: {
       fr: "Si elle se répète, suit des règles et passe par un ordinateur, il y a de bonnes chances. Décrivez-la en quelques lignes dans le formulaire : je vous réponds franchement, y compris quand la réponse est non, ou quand un simple réglage de votre logiciel actuel suffit.",
-      en: "If it repeats, follows rules and goes through a computer, odds are good. Describe it in a few lines in the form: I’ll answer honestly — including when the answer is no, or when a simple setting in your current software is enough.",
+      en: "If it repeats, follows rules and goes through a computer, odds are good. Describe it in a few lines in the form: I’ll answer honestly, including when the answer is no, or when a simple setting in your current software is enough.",
     },
   },
   {
     q: {
       fr: "Je n’y connais rien en informatique, est-ce un problème ?",
-      en: "I know nothing about IT — is that a problem?",
+      en: "I know nothing about IT. Is that a problem?",
     },
     a: {
       fr: "C’est même la situation la plus courante. Vous m’expliquez votre problème avec vos mots, je traduis en solution. Je ne vous ferai jamais un devis bourré de termes techniques que vous devriez aller chercher sur Google pour comprendre ce que vous payez.",
@@ -915,8 +915,8 @@ export const FAQ: FaqEntry[] = [
       en: "Do I have to change software?",
     },
     a: {
-      fr: "Rarement. J’automatise d’abord autour de ce que vous utilisez déjà — Excel, votre logiciel de facturation, votre boîte mail. Changer d’outil n’est proposé que s’il vous coûte plus qu’il ne vous rapporte.",
-      en: "Rarely. I automate around what you already use first — spreadsheets, your invoicing software, your mailbox. Switching tools is only suggested when one costs you more than it gives back.",
+      fr: "Rarement. J’automatise d’abord avec ce que vous utilisez déjà : Excel, votre logiciel de facturation, votre boîte mail. Changer d’outil n’est proposé que s’il vous coûte plus qu’il ne vous rapporte.",
+      en: "Rarely. I automate with what you already use first: spreadsheets, your invoicing software, your mailbox. Switching tools is only suggested when one costs you more than it gives back.",
     },
   },
   {
@@ -957,13 +957,13 @@ export const FAQ: FaqEntry[] = [
     },
     a: {
       fr: "Toujours. Le code source vous est livré, vos données restent les vôtres, et je vous explique comment tout récupérer si un jour vous partez ailleurs. Vous n’êtes captif de personne, moi compris.",
-      en: "Always. The source code is delivered to you, your data stays yours, and I show you how to take everything with you if you ever move on. You’re locked into no one — including me.",
+      en: "Always. The source code is delivered to you, your data stays yours, and I show you how to take everything with you if you ever move on. You’re not tied to anyone, me included.",
     },
   },
   {
     q: {
       fr: "J’ai déjà un logiciel ou un prestataire, pouvez-vous reprendre ?",
-      en: "I already have software or a provider — can you take over?",
+      en: "I already have software or a provider. Can you take over?",
     },
     a: {
       fr: "Oui. Je reprends l’existant, je vous dis honnêtement ce qui vaut la peine d’être gardé et ce qui doit être refait, et je m’occupe de la transition. Vous n’avez pas à la gérer vous-même.",
@@ -1065,8 +1065,8 @@ const STORY: StoryStep[] = [
         en: "A path aimed at solutions",
       },
       body: {
-        fr: "J’ai commencé dans le support informatique avant de passer au développement full-stack. Ces deux métiers m’ont appris à partir d’un problème concret et de son usage, pas de la technologie à la mode.",
-        en: "I started in IT support before moving into full-stack development. Both taught me to start with a real problem and how it is used, not with whatever technology is trendy.",
+        fr: "J’ai commencé dans le support informatique avant de passer au développement full-stack. Ces deux métiers m’ont appris à partir du problème de la personne qui le vit. La technique vient après.",
+        en: "I started in IT support before moving into full-stack development. Both taught me to start from the problem of the person living it. The technology comes after.",
       },
     },
     {
@@ -1084,8 +1084,8 @@ const STORY: StoryStep[] = [
       icon: "spark",
       title: { fr: "Puis l’IA appliquée", en: "Then applied AI" },
       body: {
-        fr: "Aujourd’hui, j’y ajoute l’IA quand elle sert : un assistant qui répond sur vos documents en citant ses sources, une application qu’un assistant IA interroge directement. La règle ne change pas : comprendre d’abord, puis livrer un outil clair que vous restez libre de faire évoluer.",
-        en: "Today I add AI where it helps: an assistant that answers from your documents and cites its sources, an app an AI assistant can query directly. The rule hasn’t changed: understand first, then deliver a clear tool you remain free to evolve.",
+        fr: "Aujourd’hui, j’y ajoute l’IA quand elle aide, par exemple un assistant qui répond à partir de documents en citant la page. Je commence toujours par regarder comment vous travaillez. L’outil livré reste le vôtre, et vous le faites évoluer avec qui vous voulez.",
+        en: "Today I add AI when it helps, for example an assistant that answers from documents and cites the page. I always start by looking at how you work. The tool you get stays yours, and you can have anyone develop it further.",
       },
     },
 ];
@@ -1094,8 +1094,8 @@ const STORY: StoryStep[] = [
 const PRINCIPLES: Bilingual[] = [
   { fr: "Comprendre avant de développer", en: "Understand before building" },
   {
-    fr: "La bonne technologie, pas la plus à la mode",
-    en: "The right technology, not the trendiest",
+    fr: "Choisir la technologie après le problème",
+    en: "Pick the technology after the problem",
   },
   { fr: "Pas d’IA là où un script suffit", en: "No AI where a script will do" },
   {
@@ -1127,8 +1127,8 @@ export const ABOUT = {
     en: "A person, not a switchboard",
   },
   lead: {
-    fr: "Nicolas Wieckiewicz, développeur full-stack spécialisé en IA appliquée et en automatisation, à Chapelle-lez-Herlaimont. Je conçois des logiciels, des intégrations d’IA et des automatisations pour les PME, du premier échange au code livré.",
-    en: "Nicolas Wieckiewicz, full-stack developer specialised in applied AI and automation, in Chapelle-lez-Herlaimont, Belgium. I design software, AI integrations and automation for small businesses, from the first conversation to the delivered code.",
+    fr: "Nicolas Wieckiewicz, développeur full-stack spécialisé en IA appliquée et en automatisation, à Chapelle-lez-Herlaimont. J’écris des logiciels pour les PME. Du premier appel au code livré, vous parlez à la même personne.",
+    en: "Nicolas Wieckiewicz, full-stack developer specialised in applied AI and automation, in Chapelle-lez-Herlaimont, Belgium. I write software for small businesses. From the first call to the delivered code, you talk to the same person.",
   },
   story: STORY,
   principlesTitle: { fr: "Ma façon de travailler", en: "How I work" },
@@ -1505,8 +1505,8 @@ export const PORTFOLIO = {
   },
   title: { fr: "Réalisations", en: "Work" },
   lead: {
-    fr: "Ce qui est livré, ce qui est en alpha, ce qui attend son premier client : chaque fiche dit où en est le projet, comment il est construit, et ce qui se vérifie.",
-    en: "What is shipped, what is in alpha, what is waiting for its first client: each case says where the project stands, how it is built, and what can be checked.",
+    fr: "Certains projets tournent en ligne, un autre est en alpha chez un cabinet pilote, un dernier attend son premier client. Chaque fiche le dit, et montre comment le projet est construit.",
+    en: "Some projects run live, one is in alpha at a pilot practice, another is waiting for its first client. Each case says so, and shows how the project is built.",
   },
   groups: {
     client: { fr: "Projets clients", en: "Client projects" },
